@@ -71,7 +71,7 @@
     "@types/global-agent": "3.0.0",
     "@types/ini": "4.1.1",
     "@types/ms": "2.1.0",
-    "@types/node": "26.6.10",
+    "@types/node": "26.6.11",
     "@types/node-ipc": "9.2.3",
     "@types/semver": "7.8.0",
     "@types/shelljs": "0.10.0",
