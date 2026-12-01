@@ -43,12 +43,13 @@ RUN set -ex; ls -la $USER_HOME/; test -L $USER_HOME/.julia
 #--------------------------------------
 FROM base AS testa
 
-# renovate: datasource=github-releases packageName=JuliaLang/julia
-RUN install-tool julia v1.13.3
+# renovate: datasource=github-releases depName=julia packageName=JuliaLang/julia
+ARG JULIA_VERSION=v1.13.3
+RUN install-tool julia "${JULIA_VERSION}"
 
 USER 12021
 
-RUN set -ex; julia --version | grep 1.13.3
+RUN set -ex; julia --version | grep "${JULIA_VERSION#v}"
 
 RUN set -ex; \
   cd a; \
