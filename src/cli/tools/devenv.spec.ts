@@ -1,112 +1,146 @@
-import { createHash } from 'node:crypto';
 import { arch } from 'node:os';
-import type { Container } from 'inversify';
-import { beforeEach, describe, expect, test, vi } from 'vitest';
+import { join } from 'node:path';
+import { beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
 import { CompressionService, LinkToolService } from '../services/index.ts';
 import { DevenvInstallService, DevenvVersionResolver } from './devenv.ts';
-import { testContainer } from '~test/di.ts';
 import { scope } from '~test/http-mock.ts';
-import { rootPath } from '~test/path.ts';
+import { ensurePaths } from '~test/path.ts';
+import { checksum, mockToolFiles, toolContext, toolFile } from '~test/tool.ts';
 
-vi.mock('node:os', async (importActual) => ({
-  ...(await importActual<typeof import('node:os')>()),
-  arch: vi.fn(),
+const { execaMock } = vi.hoisted(() => ({ execaMock: vi.fn() }));
+vi.mock('execa', () => ({ execa: execaMock }));
+vi.mock('node:os', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('node:os')>()),
+  arch: vi.fn(() => 'x64'),
 }));
 
-const baseUrl = 'https://github.com/containerbase/devenv-prebuild/releases';
-
-function sha512(content: string): string {
-  return createHash('sha512').update(content).digest('hex');
-}
+const baseUrl = 'https://github.com';
+const releases = '/containerbase/devenv-prebuild/releases';
+const prebuild = `${releases}/download`;
+const archive = 'devenv archive';
 
 describe('cli/tools/devenv', () => {
-  let child!: Container;
-  let svc!: DevenvInstallService;
+  beforeAll(async () => {
+    await ensurePaths(['tmp', 'opt/containerbase/bin']);
+  });
 
-  beforeEach(async () => {
+  beforeEach(() => {
     vi.mocked(arch).mockReturnValue('x64');
-    child = await testContainer();
-    child.bind(DevenvInstallService).toSelf();
-    child.bind(DevenvVersionResolver).toSelf();
-    svc = await child.getAsync(DevenvInstallService);
+    // no tool-versions data, the prebuild is verified against its checksum file
+    mockToolFiles();
+    execaMock.mockResolvedValue({ failed: false });
   });
 
   test.each([
-    // the static build only works from v2.3.1 on
-    { version: '2.2.2', expected: false },
-    { version: '2.3', expected: false },
-    { version: '2.3.0', expected: false },
-    { version: '2.3.1', expected: true },
-    { version: '2.4.1', expected: true },
-    { version: '3.0', expected: true },
-    { version: 'latest', expected: false },
-  ])('validate($version) === $expected', async ({ version, expected }) => {
-    expect(await svc.validate(version)).toBe(expected);
-  });
+    { hostArch: 'x64', ghArch: 'x86_64', version: '2.3.1' },
+    { hostArch: 'arm64', ghArch: 'aarch64', version: '2.4.0' },
+  ] as const)('install on $ghArch', async ({ hostArch, ghArch, version }) => {
+    vi.mocked(arch).mockReturnValue(hostArch);
+    const { svc, pathSvc } = await toolContext(DevenvInstallService);
+    const filename = `${version}/devenv-${version}-${ghArch}.tar.xz`;
+    scope(baseUrl)
+      .get(`${prebuild}/${filename}.sha512`)
+      .reply(200, `${checksum(archive, 'sha512')}\n`)
+      .get(`${prebuild}/${filename}`)
+      .reply(200, archive);
+    const extract = vi.spyOn(CompressionService.prototype, 'extract');
 
-  test.each([
-    { nodeArch: 'x64', ghArch: 'x86_64', version: '2.3.1' },
-    { nodeArch: 'arm64', ghArch: 'aarch64', version: '2.4' },
-  ] as const)(
-    'installs the $ghArch prebuild',
-    async ({ nodeArch, ghArch, version }) => {
-      vi.mocked(arch).mockReturnValue(nodeArch);
-      child = await testContainer();
-      child.bind(DevenvInstallService).toSelf();
-      svc = await child.getAsync(DevenvInstallService);
+    await expect(svc.install(version)).resolves.toBeUndefined();
 
-      const extract = vi
-        .spyOn(CompressionService.prototype, 'extract')
-        .mockResolvedValue();
-      const tarball = `devenv payload for ${ghArch}`;
-
-      scope(baseUrl)
-        .get(`/download/${version}/devenv-${version}-${ghArch}.tar.xz.sha512`)
-        .reply(200, sha512(tarball))
-        .get(`/download/${version}/devenv-${version}-${ghArch}.tar.xz`)
-        .reply(200, tarball);
-
-      await svc.install(version);
-
-      expect(extract).toHaveBeenCalledWith({
-        file: expect.stringContaining(`devenv-${version}-${ghArch}.tar.xz`),
-        cwd: rootPath('opt/containerbase/tools/devenv'),
-      });
-    },
-  );
-
-  test('links a wrapper sharing the nix store', async () => {
-    const shellwrapper = vi
-      .spyOn(LinkToolService.prototype, 'shellwrapper')
-      .mockResolvedValue();
-
-    await svc.link('2.3');
-
-    // the same store the `nix` tool points at, see tools/v2/nix.sh
-    const nixDir = rootPath('tmp/containerbase/cache/nix');
-
-    expect(shellwrapper).toHaveBeenCalledWith('devenv', {
-      srcDir: rootPath('opt/containerbase/tools/devenv/2.3/bin'),
-      exports: [
-        `NIX_STORE_DIR=${nixDir}/store`,
-        `NIX_DATA_DIR=${nixDir}/data`,
-        `NIX_LOG_DIR=${nixDir}/log`,
-        `NIX_STATE_DIR=${nixDir}/state`,
-        `NIX_CONF_DIR=${nixDir}/conf`,
-      ].join(' '),
+    expect(extract).toHaveBeenCalledExactlyOnceWith({
+      file: expect.stringContaining(`devenv-${version}-${ghArch}.tar.xz`),
+      cwd: pathSvc.toolPath('devenv'),
     });
   });
 
-  test('resolves the latest version from the prebuild release', async () => {
-    const resolver = await child.getAsync(DevenvVersionResolver);
-    scope(baseUrl).get('/latest/download/version').reply(200, '2.3');
+  test('install: downloads the tool-versions file without the .sha512', async () => {
+    const release = `${baseUrl}${prebuild}/2.4.0`;
+    mockToolFiles([
+      toolFile(`${release}/devenv-2.4.0-aarch64.tar.xz`, 'arm', 'arm64'),
+      toolFile(`${release}/devenv-2.4.0-x86_64.tar.xz`, archive, 'amd64'),
+    ]);
+    // there is no interceptor for the `.sha512`
+    scope(baseUrl)
+      .get(`${prebuild}/2.4.0/devenv-2.4.0-x86_64.tar.xz`)
+      .reply(200, archive);
+    const extract = vi.spyOn(CompressionService.prototype, 'extract');
+    const { svc, pathSvc } = await toolContext(DevenvInstallService);
 
-    expect(await resolver.resolve(undefined)).toBe('2.3');
+    await expect(svc.install('2.4.0')).resolves.toBeUndefined();
+
+    expect(extract).toHaveBeenCalledExactlyOnceWith({
+      file: expect.stringContaining('devenv-2.4.0-x86_64.tar.xz'),
+      cwd: pathSvc.toolPath('devenv'),
+    });
+  });
+
+  test('install: rejects a checksum mismatch', async () => {
+    const { svc } = await toolContext(DevenvInstallService);
+    const filename = '2.3.2/devenv-2.3.2-x86_64.tar.xz';
+    scope(baseUrl)
+      .get(`${prebuild}/${filename}.sha512`)
+      .reply(200, `${checksum('other', 'sha512')}\n`)
+      .get(`${prebuild}/${filename}`)
+      .times(3)
+      .reply(200, archive);
+
+    await expect(svc.install('2.3.2')).rejects.toThrow('download failed');
+  });
+
+  test('link shares the nix dirs of the nix tool', async () => {
+    const { svc, pathSvc } = await toolContext(DevenvInstallService);
+    const spy = vi.spyOn(LinkToolService.prototype, 'shellwrapper');
+    const cache = join(pathSvc.cachePath, 'nix');
+
+    await expect(svc.link('2.4.0')).resolves.toBeUndefined();
+
+    expect(spy).toHaveBeenCalledExactlyOnceWith('devenv', {
+      srcDir: join(pathSvc.versionedToolPath('devenv', '2.4.0'), 'bin'),
+      exports: `NIX_STORE_DIR=${cache}/store NIX_DATA_DIR=${cache}/data NIX_LOG_DIR=${cache}/log NIX_STATE_DIR=${cache}/state NIX_CONF_DIR=${cache}/conf`,
+    });
+  });
+
+  test('runs the tool test', async () => {
+    const { svc } = await toolContext(DevenvInstallService);
+
+    await expect(svc.test('2.4.0')).resolves.toBeUndefined();
+
+    expect(execaMock).toHaveBeenCalledWith(
+      'devenv',
+      ['version'],
+      expect.any(Object),
+    );
+  });
+
+  test.each([
+    { version: '2.3.1', valid: true },
+    { version: '2.4.0', valid: true },
+    { version: '2.4', valid: false },
+    { version: 'latest', valid: false },
+  ])('validates $version', async ({ version, valid }) => {
+    const { svc } = await toolContext(DevenvInstallService);
+
+    await expect(svc.validate(version)).resolves.toBe(valid);
+  });
+
+  test('has the minimum 2.3.1', async () => {
+    const { svc } = await toolContext(DevenvInstallService);
+
+    expect(await svc.hostMinVersion()).toBe('2.3.1');
+  });
+
+  test('resolves latest from the prebuild release', async () => {
+    const { svc } = await toolContext(DevenvVersionResolver);
+    scope(baseUrl)
+      .get(`${releases}/latest/download/version`)
+      .reply(200, '2.4.0');
+
+    await expect(svc.resolve('latest')).resolves.toBe('2.4.0');
   });
 
   test('keeps an explicit version', async () => {
-    const resolver = await child.getAsync(DevenvVersionResolver);
+    const { svc } = await toolContext(DevenvVersionResolver);
 
-    expect(await resolver.resolve('2.4')).toBe('2.4');
+    await expect(svc.resolve('2.3.1')).resolves.toBe('2.3.1');
   });
 });
