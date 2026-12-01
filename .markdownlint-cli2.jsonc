@@ -13,7 +13,6 @@
     "no-emphasis-as-heading": false,
     "first-line-heading": false,
     "line-length": false,
-    "no-emphasis-as-header": false,
     "no-inline-html": false,
     "single-h1": false,
     "no-duplicate-heading": {
