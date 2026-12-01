@@ -194,7 +194,7 @@ RUN install-tool pixi v0.85.0
 RUN install-tool powershell v7.7.0
 
 # renovate: datasource=docker versioning=docker
-RUN install-tool rust 1.100.0
+RUN install-tool rust 1.100.1
 
 # renovate: datasource=github-releases packageName=containerbase/skopeo-prebuild
 RUN install-tool skopeo 1.25.2
