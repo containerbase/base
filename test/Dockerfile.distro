@@ -338,7 +338,7 @@ RUN install-tool hashin 1.0.5
 # renovate: datasource=pypi
 RUN install-tool kas 5.5
 # renovate: datasource=pypi
-RUN install-tool mercurial 7.2.4
+RUN install-tool mercurial 7.2.5
 # renovate: datasource=pypi
 RUN install-tool pipenv 2026.12.2
 # renovate: datasource=pypi
