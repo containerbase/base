@@ -288,7 +288,7 @@ RUN install-tool skopeo 1.25.2
 RUN install-tool sops v3.13.3
 
 # renovate: datasource=github-releases packageName=opentofu/opentofu
-RUN install-tool tofu 1.13.10
+RUN install-tool tofu 1.13.11
 
 # renovate: datasource=github-releases packageName=protocolbuffers/protobuf versioning=docker
 RUN install-tool protoc 36.2
