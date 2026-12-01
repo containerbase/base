@@ -110,8 +110,7 @@ WORKDIR /test/devenv
 
 RUN --mount=type=secret,id=GITHUB_TOKEN,uid=12021 \
   set -ex; \
-  [ -f /run/secrets/GITHUB_TOKEN ] && export NIX_CONFIG="access-tokens = github.com=$(cat /run/secrets/GITHUB_TOKEN)"; \
-  devenv update; \
+  ../with-github-token.sh devenv update; \
   test -f devenv.lock
 
 #--------------------------------------
