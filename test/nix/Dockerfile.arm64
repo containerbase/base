@@ -45,7 +45,7 @@ RUN install-tool nix 2.36.0
 #--------------------------------------
 FROM base AS test-devenv
 
-# renovate: datasource=github-releases packageName=containerbase/devenv-prebuild versioning=docker
+# renovate: datasource=github-releases packageName=containerbase/devenv-prebuild versioning=semver
 RUN install-tool devenv 2.3.1
 
 #--------------------------------------

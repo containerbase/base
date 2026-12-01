@@ -100,7 +100,7 @@ COPY --chown=12021:0 test/nix/devenv devenv
 
 USER 12021
 
-# renovate: datasource=github-releases packageName=containerbase/devenv-prebuild versioning=docker
+# renovate: datasource=github-releases packageName=containerbase/devenv-prebuild versioning=semver
 RUN install-tool devenv 2.3.1
 
 RUN set -ex; \

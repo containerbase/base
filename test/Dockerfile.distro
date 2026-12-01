@@ -145,7 +145,7 @@ RUN install-tool deno 2.9.8
 # renovate: datasource=github-releases packageName=jetify-com/devbox
 RUN install-tool devbox 0.23.0
 
-# renovate: datasource=github-releases packageName=containerbase/devenv-prebuild versioning=docker
+# renovate: datasource=github-releases packageName=containerbase/devenv-prebuild versioning=semver
 RUN install-tool devenv 2.3.1
 
 # renovate: datasource=dotnet packageName=dotnet-sdk
