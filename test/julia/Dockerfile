@@ -44,7 +44,7 @@ RUN set -ex; ls -la $USER_HOME/; test -L $USER_HOME/.julia
 FROM base AS testa
 
 # renovate: datasource=github-releases depName=julia packageName=JuliaLang/julia
-ARG JULIA_VERSION=v1.13.3
+ARG JULIA_VERSION=v1.13.4
 RUN install-tool julia "${JULIA_VERSION}"
 
 USER 12021
