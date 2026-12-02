@@ -70,7 +70,7 @@ FROM base AS testa
 RUN install-apt nginx
 
 # renovate: datasource=github-releases packageName=containerbase/node-prebuild versioning=node
-RUN install-tool node 26.13.1
+RUN install-tool node 26.14.0
 
 # renovate: datasource=github-releases packageName=containerbase/php-prebuild
 RUN install-tool php 8.5.13
@@ -201,7 +201,7 @@ RUN install-tool git-lfs v3.8.1
 RUN install-tool powershell v7.7.0
 
 # renovate: datasource=github-releases packageName=containerbase/node-prebuild versioning=node
-RUN install-tool node 26.13.1
+RUN install-tool node 26.14.0
 
 # renovate: datasource=github-releases packageName=moby/moby
 RUN install-tool docker v28.5.2
