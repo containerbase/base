@@ -29,7 +29,7 @@ jobs:
       security-events: write
     steps:
       - name: ⚙️ Setup
-        uses: containerbase/internal-tools/setup@a6ed429d9fbf1112bb45a901e63d0d303a671db6 # v5.5.4
+        uses: containerbase/internal-tools/setup@026c0971e80cd1541063b6d33433f63f24b706eb # v5.5.5
 
       # `pnpm audit` exits non zero when it finds advisories, the converter
       # fails instead when the report is missing
