@@ -307,8 +307,8 @@ importers:
         specifier: 4.1.12
         version: 4.1.12(vitest@4.1.12)
       '@yao-pkg/pkg':
-        specifier: 6.26.0
-        version: 6.26.0(bare-buffer@3.7.1)(supports-color@7.2.0)
+        specifier: 6.26.1
+        version: 6.26.1(bare-buffer@3.7.1)(supports-color@7.2.0)
       bats:
         specifier: 1.13.0
         version: 1.13.0
@@ -1437,8 +1437,8 @@ packages:
     resolution: {integrity: sha512-eMJsm6Dc0+aVqCI5Br2qBLb1hJv/tQsYDfCmHkooHSaZRlc3qCd1Z3QNsCFf3IULYz9vduE0b5gn5+170YnRcQ==}
     hasBin: true
 
-  '@yao-pkg/pkg@6.26.0':
-    resolution: {integrity: sha512-kPGb/C82bFH3yYJDVICLDtGf3bTxuaLiAosrzwcdO6NXVvb4IXtV954Z/y1Cdw+D7tntJesMbeBmfonkQcoFcg==}
+  '@yao-pkg/pkg@6.26.1':
+    resolution: {integrity: sha512-nQcvihDRk0Qy3J9euftNcGObFPiCtN11zL+RNzJcswCM+jXbf6xlHzzAjbWoUIMzuwg6S9TiLlYSeSrli2C9Pg==}
     engines: {node: '>=22.0.0'}
     hasBin: true
 
@@ -4751,7 +4751,7 @@ snapshots:
       - bare-buffer
       - react-native-b4a
 
-  '@yao-pkg/pkg@6.26.0(bare-buffer@3.7.1)(supports-color@7.2.0)':
+  '@yao-pkg/pkg@6.26.1(bare-buffer@3.7.1)(supports-color@7.2.0)':
     dependencies:
       '@babel/generator': 7.29.13
       '@babel/parser': 7.29.13
