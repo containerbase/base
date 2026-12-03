@@ -92,9 +92,32 @@ RUN set -ex; \
   ls -la $USER_HOME; \
   true
 #--------------------------------------
+# test: devenv
+#--------------------------------------
+FROM base AS testc
+
+COPY --chown=12021:0 test/nix/devenv devenv
+
+USER 12021
+
+# renovate: datasource=github-releases packageName=containerbase/devenv-prebuild versioning=semver
+RUN install-tool devenv 2.3.1
+
+RUN set -ex; \
+  devenv version
+
+WORKDIR /test/devenv
+
+RUN --mount=type=secret,id=GITHUB_TOKEN,uid=12021 \
+  set -ex; \
+  ../with-github-token.sh devenv update; \
+  test -f devenv.lock
+
+#--------------------------------------
 # final
 #--------------------------------------
 FROM base
 
 COPY --from=testa /.dummy /.dummy
 COPY --from=testb /.dummy /.dummy
+COPY --from=testc /.dummy /.dummy

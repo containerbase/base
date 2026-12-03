@@ -20,6 +20,7 @@ import { BunInstallService } from '../tools/bun.ts';
 import { DartInstallService } from '../tools/dart/index.ts';
 import { DenoInstallService } from '../tools/deno.ts';
 import { DevboxInstallService } from '../tools/devbox.ts';
+import { DevenvInstallService } from '../tools/devenv.ts';
 import { BuildxInstallService } from '../tools/docker/buildx.ts';
 import { DockerComposeInstallService } from '../tools/docker/compose.ts';
 import { DockerInstallService } from '../tools/docker/index.ts';
@@ -136,6 +137,7 @@ export async function prepareInstallContainer(): Promise<Container> {
   container.bind(INSTALL_TOOL_TOKEN).to(DartInstallService);
   container.bind(INSTALL_TOOL_TOKEN).to(DenoInstallService);
   container.bind(INSTALL_TOOL_TOKEN).to(DevboxInstallService);
+  container.bind(INSTALL_TOOL_TOKEN).to(DevenvInstallService);
   container.bind(INSTALL_TOOL_TOKEN).to(DockerInstallService);
   container.bind(INSTALL_TOOL_TOKEN).to(DockerComposeInstallService);
   container.bind(INSTALL_TOOL_TOKEN).to(DotnetInstallService);
