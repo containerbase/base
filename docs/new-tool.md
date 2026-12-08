@@ -298,7 +298,7 @@ Some tools have no usable upstream Linux release, so Containerbase builds and pu
 
 Creating a new `containerbase/<tool>-prebuild` repository needs a maintainer - it requires a repository under the `containerbase` org, release automation, and publishing credentials.
 **Open an issue before doing any work on a tool in this category.**
-Once the prebuild repository exists and publishes releases, the install service is written exactly as in [Kind 2](#kind-2-an-upstream-prebuilt-binary), pointing at `https://github.com/containerbase/<tool>-prebuild/releases`.
+Once the prebuild repository exists and publishes releases, the tool-versions data lists them and the install service is written exactly as in [Kind 2](#kind-2-an-upstream-prebuilt-binary), downloading from the data.
 
 Maintainers find how to create the prebuild repository in [`new-prebuild-tool.md`](./new-prebuild-tool.md).
 
