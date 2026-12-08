@@ -167,7 +167,7 @@ RUN set -ex; \
 RUN install-tool gleam 1.19.2
 
 # renovate: datasource=github-releases packageName=containerbase/golang-prebuild
-RUN install-tool golang 1.27.4
+RUN install-tool golang 1.27.5
 
 # renovate: datasource=github-releases packageName=helm/helm
 RUN install-tool helm v4.3.3
