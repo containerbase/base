@@ -242,7 +242,7 @@ RUN install-tool deno 2.9.8
 RUN install-tool apko 1.5.8
 
 # renovate: datasource=github-releases packageName=microsoft/apm
-RUN install-tool apm 0.39.4
+RUN install-tool apm 0.40.0
 
 # renovate: datasource=github-releases packageName=jetify-com/devbox
 RUN install-tool devbox 0.23.0
