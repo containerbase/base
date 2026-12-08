@@ -243,7 +243,7 @@ RUN install-tool vendir v0.47.0
 FROM base AS test-others
 
 # renovate: datasource=github-releases packageName=bufbuild/buf
-RUN install-tool buf v1.75.0
+RUN install-tool buf v1.76.0
 
 # renovate: datasource=github-releases packageName=kubernetes/kubernetes
 RUN install-tool kubectl v1.37.3
