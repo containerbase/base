@@ -1,4 +1,4 @@
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { injectFromHierarchy, injectable } from 'inversify';
 import { BaseInstallService } from '../install-tool/base-install.service.ts';
 
@@ -6,23 +6,36 @@ import { BaseInstallService } from '../install-tool/base-install.service.ts';
 @injectFromHierarchy()
 export class SubrosaInstallService extends BaseInstallService {
   readonly name = 'subrosa';
+  override readonly minVersion = '0.1.0';
 
   /** Installs the verified GNU/Linux binary for the host architecture. */
   override async install(version: string): Promise<void> {
-    const arch = this.envSvc.arch === 'arm64' ? 'aarch64' : 'x86_64';
-    const dir = `subrosa-${arch}-unknown-linux-gnu`;
-    const file = await this.downloadNamedToolFile(version, `${dir}.tar.gz`);
+    const file = await this.downloadToolFile(version);
     if (!file) {
-      throw new Error(`There is no tool-versions file for subrosa ${version} on ${arch}`);
+      throw new Error(
+        `There is no tool-versions file for subrosa ${version} on ${this.envSvc.arch}`,
+      );
     }
     await this.pathSvc.ensureToolPath(this.name);
-    const cwd = await this.pathSvc.createVersionedToolPath(this.name, version, 'bin');
-    await this.compress.extract({ file, cwd, strip: 1, files: [`${dir}/sr`] });
+    const cwd = await this.pathSvc.createVersionedToolPath(
+      this.name,
+      version,
+      'bin',
+    );
+    await this.compress.extract({
+      file,
+      cwd,
+      strip: 1,
+      files: [`${basename(file, '.tar.gz')}/sr`],
+    });
   }
 
   /** Exposes the native command as sr. */
   override async link(version: string): Promise<void> {
-    const srcDir = join(this.pathSvc.versionedToolPath(this.name, version), 'bin');
+    const srcDir = join(
+      this.pathSvc.versionedToolPath(this.name, version),
+      'bin',
+    );
     await this.shellwrapper({ name: 'sr', srcDir });
   }
 

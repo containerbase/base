@@ -120,7 +120,6 @@
         "sbt",
         "skopeo",
         "sops",
-        "subrosa",
         "swift",
         "terraform",
         "tofu",
@@ -196,7 +195,6 @@
         "sbt",
         "skopeo",
         "sops",
-        "subrosa",
         "swift",
         "terraform",
         "tofu",
@@ -229,6 +227,11 @@
       "description": "Handle the tag prefix of jq releases",
       "matchPackageNames": ["jqlang/jq"],
       "extractVersion": "^jq-(?<version>.*)$"
+    },
+    {
+      "description": "Handle the tag prefix of Subrosa releases",
+      "matchPackageNames": ["rebasedinc/subrosa"],
+      "extractVersion": "^subrosa-v(?<version>.+)$"
     },
     {
       "description": "Wait for cabal binaries, which are uploaded after the GitHub release",

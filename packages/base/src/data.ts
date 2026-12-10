@@ -77,7 +77,7 @@ export const tools = {
   scala: { parent: 'java', minVersion: '2.11.2' },
   skopeo: { minVersion: '1.14.0' },
   sops: { minVersion: '3.8.0' },
-  subrosa: {},
+  subrosa: { minVersion: '0.1.0' },
   swift: { minVersion: '5.7', distroMinVersion: { resolute: '6.4.0' } },
   terraform: { minVersion: '0.1.0' },
   tofu: { minVersion: '1.6.3' },
