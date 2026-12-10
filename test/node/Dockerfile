@@ -194,7 +194,7 @@ USER 12021
 
 # old LTS, no major updates (see .github/renovate.json)
 # renovate: datasource=github-releases packageName=containerbase/node-prebuild versioning=node
-RUN install-tool node 22.23.5
+RUN install-tool node 22.24.0
 
 RUN npm install -g yarn
 RUN set -ex; \
@@ -1003,7 +1003,7 @@ USER 12021
 
 # old LTS, no major updates (see .github/renovate.json)
 # renovate: datasource=github-releases depName=node packageName=containerbase/node-prebuild versioning=node
-ARG NODE22_VERSION=22.23.5
+ARG NODE22_VERSION=22.24.0
 RUN install-tool node "${NODE22_VERSION}"
 
 # old LTS, no major updates (see .github/renovate.json)
