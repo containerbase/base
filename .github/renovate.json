@@ -155,6 +155,7 @@
         "docker",
         "docker-compose",
         "dotnet",
+        "erlang",
         "flutter",
         "flux",
         "gh",
