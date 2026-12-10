@@ -81,6 +81,7 @@ import { RubyBaseInstallService } from '../tools/ruby/utils.ts';
 import { RustInstallService } from '../tools/rust.ts';
 import { SkopeoInstallService } from '../tools/skopeo.ts';
 import { SopsInstallService } from '../tools/sops.ts';
+import { SubrosaInstallService } from '../tools/subrosa.ts';
 import { SwiftInstallService } from '../tools/swift.ts';
 import { TerraformInstallService } from '../tools/terraform.ts';
 import { TofuInstallService } from '../tools/tofu.ts';
@@ -180,6 +181,7 @@ export async function prepareInstallContainer(): Promise<Container> {
   container.bind(INSTALL_TOOL_TOKEN).to(ScalaInstallService);
   container.bind(INSTALL_TOOL_TOKEN).to(SkopeoInstallService);
   container.bind(INSTALL_TOOL_TOKEN).to(SopsInstallService);
+  container.bind(INSTALL_TOOL_TOKEN).to(SubrosaInstallService);
   container.bind(INSTALL_TOOL_TOKEN).to(SwiftInstallService);
   container.bind(INSTALL_TOOL_TOKEN).to(TerraformInstallService);
   container.bind(INSTALL_TOOL_TOKEN).to(TofuInstallService);

@@ -40,9 +40,13 @@ FROM base AS test-rust
 # renovate: datasource=docker versioning=docker
 RUN install-tool rust 1.100.1
 
+FROM base AS test-subrosa
+RUN install-tool subrosa && sr --version
+
 #--------------------------------------
 # Image: final
 #--------------------------------------
 FROM base
 
 COPY --from=test-rust /.dummy /.dummy
+COPY --from=test-subrosa /.dummy /.dummy

@@ -129,6 +129,9 @@ SHELL [ "/bin/sh", "-c" ]
 RUN rustc --version
 RUN cargo --version
 
+FROM base AS test-subrosa
+RUN install-tool subrosa && sr --version
+
 #--------------------------------------
 # final
 #--------------------------------------
@@ -139,3 +142,4 @@ COPY --from=testb /.dummy /.dummy
 COPY --from=testc /.dummy /.dummy
 COPY --from=testd /.dummy /.dummy
 COPY --from=teste /.dummy /.dummy
+COPY --from=test-subrosa /.dummy /.dummy
