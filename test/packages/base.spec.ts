@@ -213,7 +213,7 @@ describe('packages/base', () => {
       ['powershell', '7.2.0'],
       ['protoc', '3.0.0'],
       ['python', '2.7.18'],
-      ['rebar3', '3.16.0'],
+      ['rebar3', '3.16.1'],
       ['ruby', '2.7.7'],
       ['rust', '1.7.0'],
       ['sbt', '0.13.17'],

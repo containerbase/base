@@ -9,8 +9,11 @@ export class Rebar3InstallService extends BaseInstallService {
   readonly name = 'rebar3';
   override readonly parent = 'erlang';
 
-  /** The first release which supports OTP 24, the oldest erlang containerbase installs. */
-  override readonly minVersion = '3.16.0';
+  /**
+   * 3.16.0 is the first release which supports OTP 24, the oldest erlang
+   * containerbase installs, 3.16.1 fixes its TLS certificate validation.
+   */
+  override readonly minVersion = '3.16.1';
 
   /**
    * Downloads the `rebar3` escript, which runs on every architecture, from the
