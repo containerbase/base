@@ -16,7 +16,7 @@ ARG CONTAINERBASE_LOG_LEVEL
 RUN prepare-tool node
 
 # renovate: datasource=github-releases packageName=containerbase/node-prebuild versioning=node
-RUN install-tool node 26.14.0
+RUN install-tool node 26.15.0
 
 # tool without a prepare step
 # renovate: datasource=github-releases packageName=fluxcd/flux2
