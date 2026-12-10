@@ -137,7 +137,7 @@ RUN install-tool buf v1.76.0
 RUN install-tool bun 1.4.5
 
 # renovate: datasource=docker
-RUN install-tool dart 3.14.2
+RUN install-tool dart 3.14.3
 
 # renovate: datasource=github-releases packageName=denoland/deno
 RUN install-tool deno 2.9.8
