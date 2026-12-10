@@ -70,6 +70,7 @@ export const tools = {
   powershell: { minVersion: '7.2.0' },
   protoc: { minVersion: '3.0.0' },
   python: { minVersion: '2.7.18' },
+  rebar3: { parent: 'erlang', minVersion: '3.16.0' },
   renovate: { type: 'npm', parent: 'node' },
   ruby: { minVersion: '2.7.7' },
   rust: { minVersion: '1.7.0' },

@@ -49,9 +49,18 @@ FROM test-erlang AS test-elixir
 RUN install-tool elixir 1.20.5
 
 #--------------------------------------
+# Image: rebar3
+#--------------------------------------
+FROM test-erlang AS test-rebar3
+
+# renovate: datasource=github-releases packageName=erlang/rebar3
+RUN install-tool rebar3 3.28.1
+
+#--------------------------------------
 # Image: final
 #--------------------------------------
 FROM base
 
 COPY --from=test-erlang /.dummy /.dummy
 COPY --from=test-elixir /.dummy /.dummy
+COPY --from=test-rebar3 /.dummy /.dummy

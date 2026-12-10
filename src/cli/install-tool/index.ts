@@ -30,6 +30,7 @@ import { PaketInstallService } from '../tools/dotnet/paket.ts';
 import { PowershellInstallService } from '../tools/dotnet/powershell.ts';
 import { ElixirInstallService } from '../tools/erlang/elixir.ts';
 import { ErlangInstallService } from '../tools/erlang/index.ts';
+import { Rebar3InstallService } from '../tools/erlang/rebar3.ts';
 import { FlutterInstallService } from '../tools/flutter.ts';
 import { FluxInstallService } from '../tools/flux.ts';
 import { GhInstallService } from '../tools/gh.ts';
@@ -173,6 +174,7 @@ export async function prepareInstallContainer(): Promise<Container> {
   container.bind(INSTALL_TOOL_TOKEN).to(PowershellInstallService);
   container.bind(INSTALL_TOOL_TOKEN).to(ProtocInstallService);
   container.bind(INSTALL_TOOL_TOKEN).to(PythonInstallService);
+  container.bind(INSTALL_TOOL_TOKEN).to(Rebar3InstallService);
   container.bind(INSTALL_TOOL_TOKEN).to(RenovateInstallService);
   container.bind(INSTALL_TOOL_TOKEN).to(RubyInstallService);
   container.bind(INSTALL_TOOL_TOKEN).to(RustInstallService);

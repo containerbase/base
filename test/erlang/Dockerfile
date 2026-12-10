@@ -54,12 +54,20 @@ RUN install-tool erlang 29.2.0.0
 # renovate: datasource=github-releases packageName=elixir-lang/elixir
 RUN install-tool elixir 1.20.5
 
+# renovate: datasource=github-releases packageName=erlang/rebar3
+RUN install-tool rebar3 3.28.1
+
 RUN chown -R 12021:0 /test
 USER 12021
 
 RUN set -ex; \
     cd a; \
     mix deps.update --all;
+
+RUN set -ex; \
+    cd b; \
+    rebar3 upgrade jsx; \
+    grep -q '<<"3.1.' rebar.lock;
 
 RUN set -ex; \
     ls -la $USER_HOME/; \
@@ -77,10 +85,17 @@ RUN install-tool erlang 24.3.4.17
 
 RUN install-tool elixir 1.15.7
 
+# https://github.com/erlang/rebar3#compatibility-between-rebar3-and-erlangotp
+RUN install-tool rebar3 3.21.0
 
 RUN set -ex; \
     cd a; \
     mix deps.update --all;
+
+RUN set -ex; \
+    cd b; \
+    rebar3 upgrade jsx; \
+    grep -q '<<"3.1.' rebar.lock;
 
 
 #--------------------------------------
@@ -95,9 +110,17 @@ RUN install-tool erlang 26.2.5.0
 
 RUN install-tool elixir 1.17.3
 
+# https://github.com/erlang/rebar3#compatibility-between-rebar3-and-erlangotp
+RUN install-tool rebar3 3.25.1
+
 RUN set -ex; \
     cd a; \
     mix deps.update --all;
+
+RUN set -ex; \
+    cd b; \
+    rebar3 upgrade jsx; \
+    grep -q '<<"3.1.' rebar.lock;
 
 #--------------------------------------
 # test: erlang (v28,user,openshift)
@@ -113,9 +136,17 @@ RUN install-tool erlang 28.5.0.10
 
 RUN install-tool elixir 1.20.5
 
+# renovate: datasource=github-releases packageName=erlang/rebar3
+RUN install-tool rebar3 3.28.1
+
 RUN set -ex; \
     cd a; \
     mix deps.update --all;
+
+RUN set -ex; \
+    cd b; \
+    rebar3 upgrade jsx; \
+    grep -q '<<"3.1.' rebar.lock;
 
 #--------------------------------------
 # final
