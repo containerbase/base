@@ -176,7 +176,7 @@ RUN install-tool helm v4.3.3
 RUN install-tool helmfile v1.8.7
 
 # renovate: datasource=github-releases packageName=kubernetes/kubernetes
-RUN install-tool kubectl v1.37.3
+RUN install-tool kubectl v1.37.4
 
 # renovate: datasource=github-releases packageName=kubernetes-sigs/kustomize
 RUN install-tool kustomize 5.8.3
