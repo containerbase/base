@@ -269,7 +269,7 @@ RUN echo '{"a":1}' | jq -e '.a == 1'
 RUN install-tool kubectl v1.37.4
 
 # renovate: datasource=github-releases packageName=jdx/mise
-RUN install-tool mise 2026.12.5
+RUN install-tool mise 2026.12.6
 
 # renovate: datasource=github-releases depName=jq packageName=jqlang/jq
 ARG MISE_JQ_VERSION=1.8.2
