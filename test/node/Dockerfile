@@ -156,7 +156,7 @@ USER 12021
 
 # old LTS, no major updates (see .github/renovate.json)
 # renovate: datasource=github-releases packageName=containerbase/node-prebuild versioning=node
-RUN install-tool node 24.23.0
+RUN install-tool node 24.24.0
 
 RUN npm install -g yarn
 RUN set -ex; \
@@ -463,7 +463,7 @@ FROM base AS testl
 
 # node 25+ doesn't bundle corepack, old LTS, no major updates (see .github/renovate.json)
 # renovate: datasource=github-releases packageName=containerbase/node-prebuild versioning=node
-RUN install-tool node 24.23.0
+RUN install-tool node 24.24.0
 
 USER 12021
 
@@ -976,7 +976,7 @@ USER root
 
 # pin the node vp's setup downloads, it uses the latest lts otherwise
 # renovate: datasource=github-releases depName=node packageName=containerbase/node-prebuild versioning=node
-ARG VP_SETUP_NODE_VERSION=24.23.0
+ARG VP_SETUP_NODE_VERSION=24.24.0
 
 # renovate: datasource=github-releases depName=vp packageName=voidzero-dev/vite-plus
 ARG VP_VERSION=1.9.0
@@ -1008,7 +1008,7 @@ RUN install-tool node "${NODE22_VERSION}"
 
 # old LTS, no major updates (see .github/renovate.json)
 # renovate: datasource=github-releases depName=node packageName=containerbase/node-prebuild versioning=node
-ARG NODE24_VERSION=24.23.0
+ARG NODE24_VERSION=24.24.0
 RUN install-tool node "${NODE24_VERSION}"
 
 # renovate: datasource=npm depName=yarn
