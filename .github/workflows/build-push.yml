@@ -112,7 +112,7 @@ jobs:
           echo "CACHE_WEEK=$(date +%U)" >> "${GITHUB_ENV}"
 
       - name: ⚙️ Setup
-        uses: containerbase/internal-tools/setup@9468ba2e415ee575e1a88051d68dc8e737ece59b # v5.5.7
+        uses: containerbase/internal-tools/setup@5f699aabde4d0b9a387bc2b3ef834f079643e59b # v5.5.8
         with:
           checkout: false
           apt-proxy: true
