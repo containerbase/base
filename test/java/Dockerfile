@@ -193,7 +193,7 @@ RUN install-tool java-jre 21.0.13+100000002.0.LTS
 
 # gradle 8, no major updates (see .github/renovate.json)
 # renovate: datasource=gradle-version versioning=gradle
-RUN install-tool gradle 8.14.8
+RUN install-tool gradle 8.14.9
 
 USER 12021
 
