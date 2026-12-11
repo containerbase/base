@@ -82,7 +82,7 @@ RUN install-tool apko 1.5.13
 FROM base AS test-apm
 
 # renovate: datasource=github-releases packageName=microsoft/apm
-RUN install-tool apm 0.40.0
+RUN install-tool apm 0.40.1
 
 #--------------------------------------
 # Image: devbox
