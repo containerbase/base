@@ -239,7 +239,7 @@ RUN install-tool nub 0.11.4
 RUN install-tool deno 2.9.9
 
 # renovate: datasource=github-releases packageName=chainguard-dev/apko
-RUN install-tool apko 1.5.13
+RUN install-tool apko 1.5.15
 
 # renovate: datasource=github-releases packageName=microsoft/apm
 RUN install-tool apm 0.40.0
