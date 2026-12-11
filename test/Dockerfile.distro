@@ -152,7 +152,7 @@ RUN install-tool dotnet 11.0.101
 RUN install-tool flutter 3.50.2
 
 # renovate: datasource=github-releases packageName=fluxcd/flux2
-RUN install-tool flux v2.10.1
+RUN install-tool flux v2.10.2
 
 # renovate: datasource=github-releases depName=git-lfs packageName=git-lfs/git-lfs
 ARG GIT_LFS_VERSION=v3.8.1

@@ -20,7 +20,7 @@ RUN install-tool node 26.15.0
 
 # tool without a prepare step
 # renovate: datasource=github-releases packageName=fluxcd/flux2
-RUN install-tool flux v2.10.1
+RUN install-tool flux v2.10.2
 
 # tools the volume tests install again on first use, jq at once
 # renovate: datasource=github-releases packageName=containerbase/git-prebuild
