@@ -173,7 +173,7 @@ RUN install-tool golang 1.27.5
 RUN install-tool helm v4.3.3
 
 # renovate: datasource=github-releases packageName=helmfile/helmfile
-RUN install-tool helmfile v1.8.7
+RUN install-tool helmfile v1.9.0
 
 # renovate: datasource=github-releases packageName=kubernetes/kubernetes
 RUN install-tool kubectl v1.37.4
