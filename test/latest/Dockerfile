@@ -291,7 +291,7 @@ RUN install-tool sops v3.13.3
 RUN install-tool tofu 1.13.11
 
 # renovate: datasource=github-releases packageName=protocolbuffers/protobuf versioning=docker
-RUN install-tool protoc 36.2
+RUN install-tool protoc 37.0
 
 # renovate: datasource=github-releases depName=vendir packageName=vmware-tanzu/carvel-vendir
 ARG VENDIR_VERSION=v0.47.0
@@ -343,7 +343,7 @@ RUN kustomize version | grep "${KUSTOMIZE_VERSION}"
 FROM base AS testf
 
 # renovate: datasource=github-releases depName=protoc packageName=protocolbuffers/protobuf versioning=docker
-ARG PROTOC_VERSION=36.2
+ARG PROTOC_VERSION=37.0
 
 RUN set -ex; \
   ls -lah /opt/containerbase/; \

@@ -229,7 +229,7 @@ RUN install-tool vendir v0.47.0
 RUN install-tool wally 0.3.2
 
 # renovate: datasource=github-releases packageName=protocolbuffers/protobuf versioning=docker
-RUN install-tool protoc 36.2
+RUN install-tool protoc 37.0
 
 #--------------------------------------
 # Image: test-docker
