@@ -91,7 +91,7 @@
     "npm-run-all2": "9.0.4",
     "oxfmt": "0.79.0",
     "oxlint": "1.94.0",
-    "oxlint-tsgolint": "7.0.2008",
+    "oxlint-tsgolint": "7.0.2009",
     "rolldown": "1.4.0",
     "semantic-release": "25.0.9",
     "shelljs": "0.10.0",
