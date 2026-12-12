@@ -870,6 +870,15 @@ https://static.rust-lang.org/dist/2024-01-01/rust-nightly-x86_64-unknown-linux-g
 
 Releases before v1.19.0 and nightlies before 2017-05-05 are downloaded as `.tar.gz` instead, together with its `.tar.gz.sha256`.
 
+## `subrosa`
+
+The [tool versions data](#tool-versions-data-containerbasegithubio) supplies the verified download URL for each host.
+
+```txt
+https://github.com/rebasedinc/subrosa/releases/download/subrosa-v<version>/subrosa-x86_64-unknown-linux-gnu.tar.gz
+https://github.com/rebasedinc/subrosa/releases/download/subrosa-v<version>/subrosa-aarch64-unknown-linux-gnu.tar.gz
+```
+
 ## `swift`
 
 Swift releases are downloaded from:

@@ -219,7 +219,7 @@ RUN prepare-tool all
 RUN set -ex; [ -d /usr/local/erlang ] && echo "works" || exit 1;
 
 #--------------------------------------
-# test: apm, bazelisk, buf, bun, deno, devbox, gh, helmfile, jq, kustomize, nub, skopeo, tofu, vendir
+# test: apm, bazelisk, buf, bun, deno, devbox, gh, helmfile, jq, kustomize, nub, skopeo, subrosa, tofu, vendir
 #--------------------------------------
 FROM base AS teste
 
@@ -286,6 +286,10 @@ RUN install-tool skopeo 1.25.2
 
 # renovate: datasource=github-releases packageName=getsops/sops
 RUN install-tool sops v3.13.3
+
+# renovate: datasource=github-releases packageName=rebasedinc/subrosa
+RUN install-tool subrosa 0.1.0
+RUN sr --version
 
 # renovate: datasource=github-releases packageName=opentofu/opentofu
 RUN install-tool tofu 1.13.11

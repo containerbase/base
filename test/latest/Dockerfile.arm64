@@ -214,6 +214,15 @@ RUN install-tool nuget
 RUN nuget search nuget.commandline -Take 1
 
 #--------------------------------------
+# test: subrosa
+#--------------------------------------
+FROM base AS test-subrosa
+
+# renovate: datasource=github-releases packageName=rebasedinc/subrosa
+RUN install-tool subrosa 0.1.0
+RUN sr --version
+
+#--------------------------------------
 # Image: terraform
 #--------------------------------------
 FROM base AS test-terraform
@@ -319,6 +328,7 @@ COPY --from=test-helmfile /.dummy /.dummy
 COPY --from=test-jq /.dummy /.dummy
 COPY --from=test-kustomize /.dummy /.dummy
 COPY --from=test-mono /.dummy /.dummy
+COPY --from=test-subrosa /.dummy /.dummy
 COPY --from=test-terraform /.dummy /.dummy
 COPY --from=test-tofu /.dummy /.dummy
 COPY --from=test-vendir /.dummy /.dummy
