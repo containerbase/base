@@ -72,7 +72,8 @@ jobs:
     # release only from pushes to `main` and `maint/**`, the merge queue only builds
     if: github.event_name == 'push'
     runs-on: ubuntu-26.04
-    timeout-minutes: 15
+    # the npm publish retries transient provenance errors for up to 7 min
+    timeout-minutes: 25
 
     concurrency:
       group: ${{ github.workflow }}-release-${{ github.ref_name }}
