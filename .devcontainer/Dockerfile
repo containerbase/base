@@ -1,4 +1,4 @@
-FROM ghcr.io/containerbase/devcontainer:15.1.32
+FROM ghcr.io/containerbase/devcontainer:15.1.34
 
 USER root
 
