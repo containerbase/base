@@ -1,5 +1,5 @@
 [tools]
-jactionlint = "2.7.1"
+jactionlint = "2.7.2"
 node = "26.15.0"
 pnpm = "12.29.0"
 shellcheck = "0.12.0"
