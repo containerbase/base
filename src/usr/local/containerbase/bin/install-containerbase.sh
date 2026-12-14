@@ -84,6 +84,10 @@ apt_install \
   zstd \
   ;
 
+# execute-only, so the processes it starts as the same user can't read or
+# trace it, the override survives package upgrades
+dpkg-statoverride --update --add root root 0111 /usr/bin/dumb-init
+
 # check for /usr/local/share/ca-certificates/*.crt
 
 if [[ "$(find /usr/local/share/ca-certificates/ -name "*.crt" -type f -printf '.' | wc -c)" -gt 0 ]]; then
