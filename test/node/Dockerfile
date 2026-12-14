@@ -558,7 +558,7 @@ RUN install-tool corepack 0.37.0
 
 # corepack can't run pnpm 11+, which no longer ships `bin/pnpm.cjs`
 # renovate: datasource=npm depName=pnpm-corepack packageName=pnpm
-ARG PNPM_VERSION=10.34.9
+ARG PNPM_VERSION=10.34.10
 
 RUN set -ex; cd a; \
   npm pkg set packageManager=pnpm@${PNPM_VERSION}; \
