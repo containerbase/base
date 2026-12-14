@@ -75,7 +75,7 @@
     "@types/node": "24.19.4",
     "@types/node-ipc": "9.2.3",
     "@types/semver": "7.8.0",
-    "@types/shelljs": "0.10.0",
+    "@types/shelljs": "0.10.1",
     "@vitest/coverage-v8": "4.1.12",
     "@vitest/ui": "4.1.12",
     "@yao-pkg/pkg": "6.26.3",
