@@ -72,7 +72,8 @@ jobs:
     # release only from pushes to `main` and `maint/**`, the merge queue only builds
     if: github.event_name == 'push'
     runs-on: ubuntu-26.04
-    timeout-minutes: 15
+    # the npm publish retries transient provenance errors for up to 7 min
+    timeout-minutes: 25
 
     concurrency:
       group: ${{ github.workflow }}-release-${{ github.ref_name }}
@@ -112,7 +113,7 @@ jobs:
           echo "CACHE_WEEK=$(date +%U)" >> "${GITHUB_ENV}"
 
       - name: ⚙️ Setup
-        uses: containerbase/internal-tools/setup@5f699aabde4d0b9a387bc2b3ef834f079643e59b # v5.5.8
+        uses: containerbase/internal-tools/setup@dae479969cc15c3c409df43ad63ce7e08779d071 # v5.6.4
         with:
           checkout: false
           apt-proxy: true

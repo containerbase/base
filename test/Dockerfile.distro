@@ -27,6 +27,14 @@ ARG CONTAINERBASE_LOG_LEVEL
 
 RUN install-containerbase
 
+# dumb-init is execute-only and still runs as the user
+RUN set -ex; \
+  [ "$(stat -c '%U %G %a' /usr/bin/dumb-init)" = 'root root 111' ]; \
+  [ "$(dpkg-statoverride --list /usr/bin/dumb-init)" = 'root root 111 /usr/bin/dumb-init' ]; \
+  su ubuntu -s /bin/sh -c 'dumb-init -- true'; \
+  if su ubuntu -s /bin/sh -c 'test -r /usr/bin/dumb-init'; then exit 1; fi; \
+  true
+
 # renovate: datasource=github-releases depName=git packageName=containerbase/git-prebuild
 ARG GIT_VERSION=2.56.1
 RUN install-tool git "${GIT_VERSION}"
@@ -149,10 +157,10 @@ RUN install-tool devbox 0.23.0
 RUN install-tool dotnet 11.0.101
 
 # renovate: datasource=github-releases packageName=containerbase/flutter-prebuild
-RUN install-tool flutter 3.50.2
+RUN install-tool flutter 3.50.3
 
 # renovate: datasource=github-releases packageName=fluxcd/flux2
-RUN install-tool flux v2.10.1
+RUN install-tool flux v2.10.2
 
 # renovate: datasource=github-releases depName=git-lfs packageName=git-lfs/git-lfs
 ARG GIT_LFS_VERSION=v3.8.1
@@ -173,7 +181,7 @@ RUN install-tool golang 1.27.5
 RUN install-tool helm v4.3.3
 
 # renovate: datasource=github-releases packageName=helmfile/helmfile
-RUN install-tool helmfile v1.8.7
+RUN install-tool helmfile v1.9.0
 
 # renovate: datasource=github-releases packageName=kubernetes/kubernetes
 RUN install-tool kubectl v1.37.4
@@ -182,10 +190,10 @@ RUN install-tool kubectl v1.37.4
 RUN install-tool kustomize 5.8.3
 
 # renovate: datasource=github-releases packageName=jdx/mise
-RUN install-tool mise 2026.12.6
+RUN install-tool mise 2026.12.8
 
 # renovate: datasource=github-releases packageName=containerbase/nix-prebuild
-RUN install-tool nix 2.36.0
+RUN install-tool nix 2.36.1
 
 # renovate: datasource=github-releases packageName=prefix-dev/pixi
 RUN install-tool pixi v0.86.0
@@ -229,7 +237,7 @@ RUN install-tool vendir v0.47.0
 RUN install-tool wally 0.3.2
 
 # renovate: datasource=github-releases packageName=protocolbuffers/protobuf versioning=docker
-RUN install-tool protoc 36.2
+RUN install-tool protoc 37.0
 
 #--------------------------------------
 # Image: test-docker
@@ -273,9 +281,9 @@ FROM build AS test-java
 # renovate: datasource=java-version packageName=java-jre?os=linux&architecture=x64
 RUN install-tool java 25.0.5+100000002.0.LTS
 # renovate: datasource=gradle-version packageName=gradle versioning=gradle
-RUN install-tool gradle 9.9.3
+RUN install-tool gradle 9.9.4
 # renovate: datasource=github-releases packageName=containerbase/maven-prebuild versioning=maven
-RUN install-tool maven 3.10.2
+RUN install-tool maven 3.10.3
 
 #--------------------------------------
 # test: test-mono
@@ -302,7 +310,7 @@ FROM build AS test-node
 # renovate: datasource=github-releases packageName=containerbase/node-prebuild versioning=node
 RUN install-tool node 26.15.0
 # renovate: datasource=npm
-RUN install-tool pnpm 12.27.0
+RUN install-tool pnpm 12.29.0
 # renovate: datasource=npm packageName=@yarnpkg/cli-dist
 RUN install-tool yarn 4.19.0
 
@@ -340,13 +348,13 @@ RUN install-tool kas 5.5
 # renovate: datasource=pypi
 RUN install-tool mercurial 7.2.6
 # renovate: datasource=pypi
-RUN install-tool pipenv 2026.12.6
+RUN install-tool pipenv 2026.13.0
 # renovate: datasource=pypi
 RUN install-tool pdm 2.29.8
 # renovate: datasource=pypi
 RUN install-tool poetry 2.5.3
 # renovate: datasource=pypi
-RUN install-tool uv 0.13.13
+RUN install-tool uv 0.13.15
 
 #--------------------------------------
 # Image: test-ruby

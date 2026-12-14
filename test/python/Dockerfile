@@ -62,9 +62,9 @@ RUN install-tool python 3.14.11
 FROM build AS pipenv
 
 # renovate: datasource=pypi
-RUN install-tool pipenv 2026.12.6
+RUN install-tool pipenv 2026.13.0
 # renovate: datasource=pypi
-RUN install-tool pipenv 2026.12.6
+RUN install-tool pipenv 2026.13.0
 
 USER 12021
 
@@ -208,7 +208,7 @@ RUN install-tool python 3.11.6
 RUN install-tool python 3.14.11
 
 # renovate: datasource=pypi
-RUN install-tool pipenv 2026.12.6
+RUN install-tool pipenv 2026.13.0
 
 RUN set -ex; \
   cd pipenv-b; \

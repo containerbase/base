@@ -84,6 +84,11 @@ apt_install \
   zstd \
   ;
 
+# execute-only, so unprivileged processes it starts as the same user can't
+# read it, and the kernel marks it non-dumpable. The override survives package
+# upgrades and replaces an existing one.
+dpkg-statoverride --force-statoverride-add --update --add root root 0111 /usr/bin/dumb-init
+
 # check for /usr/local/share/ca-certificates/*.crt
 
 if [[ "$(find /usr/local/share/ca-certificates/ -name "*.crt" -type f -printf '.' | wc -c)" -gt 0 ]]; then

@@ -74,7 +74,7 @@ RUN install-tool deno 2.9.9
 FROM base AS test-apko
 
 # renovate: datasource=github-releases packageName=chainguard-dev/apko
-RUN install-tool apko 1.5.13
+RUN install-tool apko 1.5.15
 
 #--------------------------------------
 # Image: apm
@@ -82,7 +82,7 @@ RUN install-tool apko 1.5.13
 FROM base AS test-apm
 
 # renovate: datasource=github-releases packageName=microsoft/apm
-RUN install-tool apm 0.40.0
+RUN install-tool apm 0.40.3
 
 #--------------------------------------
 # Image: devbox
@@ -98,7 +98,7 @@ RUN install-tool devbox 0.23.0
 FROM base AS test-gh
 
 # renovate: datasource=github-releases packageName=cli/cli
-RUN install-tool gh v2.106.1
+RUN install-tool gh v2.107.0
 
 #--------------------------------------
 # Image: gleam
@@ -178,7 +178,7 @@ RUN set -ex; \
 FROM base AS test-helmfile
 
 # renovate: datasource=github-releases packageName=helmfile/helmfile
-RUN install-tool helmfile v1.8.7
+RUN install-tool helmfile v1.9.0
 
 #--------------------------------------
 # Image: jq
@@ -249,7 +249,7 @@ RUN install-tool buf v1.76.0
 RUN install-tool kubectl v1.37.4
 
 # renovate: datasource=github-releases packageName=jdx/mise
-RUN install-tool mise 2026.12.6
+RUN install-tool mise 2026.12.8
 
 # renovate: datasource=github-releases packageName=containerbase/skopeo-prebuild
 RUN install-tool skopeo 1.25.2
@@ -261,7 +261,7 @@ RUN install-tool sops v3.13.3
 RUN install-tool wally 0.3.2
 
 # renovate: datasource=github-releases packageName=protocolbuffers/protobuf versioning=docker
-RUN install-tool protoc 36.2
+RUN install-tool protoc 37.0
 
 # renovate: datasource=github-releases packageName=prefix-dev/pixi
 RUN install-tool pixi v0.86.0

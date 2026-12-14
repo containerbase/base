@@ -62,19 +62,19 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@containerbase/istanbul-reports-html": "2.0.28",
+    "@containerbase/istanbul-reports-html": "2.0.29",
     "@containerbase/oxlint-plugin": "1.1.0",
-    "@containerbase/semantic-release-pnpm": "1.4.4",
+    "@containerbase/semantic-release-pnpm": "1.4.6",
     "@tsconfig/node26": "26.0.2",
     "@tsconfig/strictest": "2.0.9",
     "@types/common-tags": "1.8.4",
     "@types/global-agent": "3.0.0",
     "@types/ini": "4.1.1",
     "@types/ms": "2.1.0",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "@types/node-ipc": "9.2.3",
     "@types/semver": "7.8.0",
-    "@types/shelljs": "0.10.0",
+    "@types/shelljs": "0.10.1",
     "@vitest/coverage-v8": "4.1.12",
     "@vitest/ui": "4.1.12",
     "@yao-pkg/pkg": "6.26.3",
@@ -91,13 +91,13 @@
     "oxfmt": "0.80.0",
     "oxlint": "1.95.0",
     "oxlint-tsgolint": "7.0.2009",
-    "rolldown": "1.4.0",
+    "rolldown": "1.5.0",
     "semantic-release": "25.0.9",
     "shelljs": "0.10.0",
     "tsx": "4.23.15",
     "type-fest": "5.10.0",
     "typescript": "6.0.3",
-    "vite": "8.4.1",
+    "vite": "8.4.2",
     "vitest": "4.1.12"
   },
   "peerDependencies": {
@@ -108,5 +108,5 @@
     "node": ">=24.15.0",
     "pnpm": "^12.0.0"
   },
-  "packageManager": "pnpm@12.27.0"
+  "packageManager": "pnpm@12.29.0"
 }

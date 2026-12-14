@@ -61,7 +61,8 @@ Files to change:
    RUN install-tool kas 5.2
    ```
 
-1. [`.github/renovate.json`](../.github/renovate.json) - add the tool name to **both** `matchDepNames` lists (the "Don't separate minor and patch updates in tests" rule and the "Automerge test selected minor updates in tests" rule).
+1. [`.github/renovate.json`](../.github/renovate.json) - nothing to do: minor updates of test tools automerge by default.
+   Only if the tool's minors bring bigger changes, like python or php, add it to **both** test rules: as `<tool>` to the "Separate patch updates in test/" rule and as `!<tool>` to the "Automerge minor updates in tests" rule.
 1. [`packages/base`](../packages/base/) - run `pnpm tools` and commit the regenerated files, so the new tool shows up in the published tool list.
    `pnpm lint:tools` and `pnpm lint:schema` compare against the git index, so they fail until the regenerated files are staged.
 
@@ -250,7 +251,7 @@ Resolvers are bound with `container.bind(TOOL_VERSION_RESOLVER).to(...)` in the 
 
    Other tag prefixes, like `kustomize/v`, are set in the tool's entry in tool-versions, and the tests pin the plain version, like `install-tool kustomize 5.8.3`.
 
-1. [`.github/renovate.json`](../.github/renovate.json) - add the tool name to both `matchDepNames` lists.
+1. [`.github/renovate.json`](../.github/renovate.json) - nothing to do, unless the tool's minors bring bigger changes (see [Kind 1](#kind-1-a-pip-npm-or-gem-package)).
 1. [`packages/base`](../packages/base/) - run `pnpm tools` and commit the regenerated files, so the new tool shows up in the published tool list.
    `pnpm lint:tools` and `pnpm lint:schema` compare against the git index, so they fail until the regenerated files are staged.
 

@@ -35,7 +35,7 @@ jobs:
 
     steps:
       - name: ⚙️ Setup
-        uses: containerbase/internal-tools/setup@5f699aabde4d0b9a387bc2b3ef834f079643e59b # v5.5.8
+        uses: containerbase/internal-tools/setup@dae479969cc15c3c409df43ad63ce7e08779d071 # v5.6.4
         with:
           save-cache: true
 
@@ -83,7 +83,7 @@ jobs:
       # for the matrix below
       - name: ⚙️ Check for changes that don't need the build
         id: changes
-        uses: containerbase/internal-tools/changes@5f699aabde4d0b9a387bc2b3ef834f079643e59b # v5.5.8
+        uses: containerbase/internal-tools/changes@dae479969cc15c3c409df43ad63ce7e08779d071 # v5.6.4
 
       # the `lang` matrix has an entry for each `test/<lang>/Dockerfile`
       # (x86_64) and `test/<lang>/Dockerfile.arm64` (aarch64). Pull requests
@@ -158,7 +158,7 @@ jobs:
 
     steps:
       - name: ⚙️ Setup
-        uses: containerbase/internal-tools/setup@5f699aabde4d0b9a387bc2b3ef834f079643e59b # v5.5.8
+        uses: containerbase/internal-tools/setup@dae479969cc15c3c409df43ad63ce7e08779d071 # v5.6.4
 
       - name: lint
         run: |
@@ -187,7 +187,7 @@ jobs:
           check_all_files_with_shebangs: 'true'
 
       - name: Install the workflow linters
-        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
         with:
           install_args: jactionlint shellcheck zizmor
 
@@ -212,7 +212,7 @@ jobs:
 
     steps:
       - name: ⚙️ Setup
-        uses: containerbase/internal-tools/setup@5f699aabde4d0b9a387bc2b3ef834f079643e59b # v5.5.8
+        uses: containerbase/internal-tools/setup@dae479969cc15c3c409df43ad63ce7e08779d071 # v5.6.4
 
       - name: Install ubuntu dependencies
         run: |
@@ -234,7 +234,7 @@ jobs:
 
     steps:
       - name: ⚙️ Setup
-        uses: containerbase/internal-tools/setup@5f699aabde4d0b9a387bc2b3ef834f079643e59b # v5.5.8
+        uses: containerbase/internal-tools/setup@dae479969cc15c3c409df43ad63ce7e08779d071 # v5.6.4
 
       # the schema tests validate the embedded tool-versions data, so a
       # breaking change of its format fails here
@@ -269,7 +269,7 @@ jobs:
 
     steps:
       - name: ⚙️ Setup
-        uses: containerbase/internal-tools/setup@5f699aabde4d0b9a387bc2b3ef834f079643e59b # v5.5.8
+        uses: containerbase/internal-tools/setup@dae479969cc15c3c409df43ad63ce7e08779d071 # v5.6.4
 
       - name: build
         run: pnpm build
@@ -309,7 +309,7 @@ jobs:
 
     steps:
       - name: ⚙️ Setup
-        uses: containerbase/internal-tools/setup@5f699aabde4d0b9a387bc2b3ef834f079643e59b # v5.5.8
+        uses: containerbase/internal-tools/setup@dae479969cc15c3c409df43ad63ce7e08779d071 # v5.6.4
         # fails fast when preparing the apt proxy hangs
         timeout-minutes: 10
         with:
@@ -370,7 +370,7 @@ jobs:
 
     steps:
       - name: ⚙️ Setup
-        uses: containerbase/internal-tools/setup@5f699aabde4d0b9a387bc2b3ef834f079643e59b # v5.5.8
+        uses: containerbase/internal-tools/setup@dae479969cc15c3c409df43ad63ce7e08779d071 # v5.6.4
         # fails fast when preparing the apt proxy hangs
         timeout-minutes: 10
         with:
@@ -451,7 +451,7 @@ jobs:
 
     steps:
       - name: ⚙️ Setup
-        uses: containerbase/internal-tools/setup@5f699aabde4d0b9a387bc2b3ef834f079643e59b # v5.5.8
+        uses: containerbase/internal-tools/setup@dae479969cc15c3c409df43ad63ce7e08779d071 # v5.6.4
         # fails fast when preparing the apt proxy hangs
         timeout-minutes: 10
         with:
@@ -499,7 +499,7 @@ jobs:
 
     steps:
       - name: ⚙️ Setup
-        uses: containerbase/internal-tools/setup@5f699aabde4d0b9a387bc2b3ef834f079643e59b # v5.5.8
+        uses: containerbase/internal-tools/setup@dae479969cc15c3c409df43ad63ce7e08779d071 # v5.6.4
         # fails fast when preparing the apt proxy hangs
         timeout-minutes: 10
         with:

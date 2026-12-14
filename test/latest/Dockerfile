@@ -192,7 +192,7 @@ RUN set -ex; id; id | grep "uid=${USER_ID}(${USER_NAME}) gid=0(root) groups=0(ro
 ARG IGNORED_TOOLS=powershell,node
 
 # renovate: datasource=github-releases packageName=fluxcd/flux2
-RUN install-tool flux v2.10.1
+RUN install-tool flux v2.10.2
 
 # renovate: datasource=github-releases packageName=git-lfs/git-lfs
 RUN install-tool git-lfs v3.8.1
@@ -239,10 +239,10 @@ RUN install-tool nub 0.11.4
 RUN install-tool deno 2.9.9
 
 # renovate: datasource=github-releases packageName=chainguard-dev/apko
-RUN install-tool apko 1.5.13
+RUN install-tool apko 1.5.15
 
 # renovate: datasource=github-releases packageName=microsoft/apm
-RUN install-tool apm 0.40.0
+RUN install-tool apm 0.40.3
 
 # renovate: datasource=github-releases packageName=jetify-com/devbox
 RUN install-tool devbox 0.23.0
@@ -250,7 +250,7 @@ RUN install-tool devbox 0.23.0
 # renovate: datasource=github-releases depName=gh-dash packageName=dlvhdr/gh-dash
 ENV GH_DASH_EXTENSION_VERSION=v4.27.0
 # renovate: datasource=github-releases packageName=cli/cli
-RUN install-tool gh v2.106.1
+RUN install-tool gh v2.107.0
 
 # renovate: datasource=github-releases packageName=gleam-lang/gleam
 RUN install-tool gleam 1.19.2
@@ -269,7 +269,7 @@ RUN echo '{"a":1}' | jq -e '.a == 1'
 RUN install-tool kubectl v1.37.4
 
 # renovate: datasource=github-releases packageName=jdx/mise
-RUN install-tool mise 2026.12.6
+RUN install-tool mise 2026.12.8
 
 # renovate: datasource=github-releases depName=jq packageName=jqlang/jq
 ARG MISE_JQ_VERSION=1.8.2
@@ -291,13 +291,13 @@ RUN install-tool sops v3.13.3
 RUN install-tool tofu 1.13.11
 
 # renovate: datasource=github-releases packageName=protocolbuffers/protobuf versioning=docker
-RUN install-tool protoc 36.2
+RUN install-tool protoc 37.0
 
 # renovate: datasource=github-releases depName=vendir packageName=vmware-tanzu/carvel-vendir
 ARG VENDIR_VERSION=v0.47.0
 
 # renovate: datasource=github-releases depName=helmfile packageName=helmfile/helmfile
-ARG HELMFILE_VERSION=v1.8.7
+ARG HELMFILE_VERSION=v1.9.0
 
 # renovate: datasource=github-releases depName=kustomize packageName=kubernetes-sigs/kustomize
 ARG KUSTOMIZE_VERSION=5.8.3
@@ -343,7 +343,7 @@ RUN kustomize version | grep "${KUSTOMIZE_VERSION}"
 FROM base AS testf
 
 # renovate: datasource=github-releases depName=protoc packageName=protocolbuffers/protobuf versioning=docker
-ARG PROTOC_VERSION=36.2
+ARG PROTOC_VERSION=37.0
 
 RUN set -ex; \
   ls -lah /opt/containerbase/; \

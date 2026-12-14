@@ -113,7 +113,7 @@ RUN test "$(yarn --version)" = "${YARN_VERSION}"
 FROM build AS testc
 
 # renovate: datasource=npm
-RUN install-tool pnpm 12.27.0
+RUN install-tool pnpm 12.29.0
 
 RUN set -ex; \
   pnpm --version;
@@ -551,14 +551,14 @@ RUN install-tool corepack 0.37.0
 
 # test if corepack is overriding pnpm
 # renovate: datasource=npm
-RUN install-tool pnpm 12.27.0
+RUN install-tool pnpm 12.29.0
 
 # renovate: datasource=npm
 RUN install-tool corepack 0.37.0
 
 # corepack can't run pnpm 11+, which no longer ships `bin/pnpm.cjs`
 # renovate: datasource=npm depName=pnpm-corepack packageName=pnpm
-ARG PNPM_VERSION=10.34.9
+ARG PNPM_VERSION=10.34.10
 
 RUN set -ex; cd a; \
   npm pkg set packageManager=pnpm@${PNPM_VERSION}; \
@@ -888,7 +888,7 @@ FROM build AS test-cleanup
 RUN install-tool pnpm 10.34.7
 
 # renovate: datasource=npm depName=pnpm
-ARG PNPM_VERSION=12.27.0
+ARG PNPM_VERSION=12.29.0
 RUN install-tool pnpm "${PNPM_VERSION}"
 
 RUN set -ex; \
