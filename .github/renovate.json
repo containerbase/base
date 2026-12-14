@@ -235,6 +235,15 @@
       "matchCurrentVersion": "/^(22|24)\\./",
       "matchUpdateTypes": ["major"],
       "enabled": false
+    },
+    {
+      "description": "Automerge all protoc updates in tests on one branch, protobuf bumps the protoc major with almost every release",
+      "matchFileNames": ["test/**"],
+      "matchDepNames": ["protoc"],
+      "separateMajorMinor": false,
+      "separateMultipleMajor": false,
+      "additionalBranchPrefix": "test-",
+      "automerge": true
     }
   ],
   "customManagers": [
