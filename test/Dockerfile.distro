@@ -27,6 +27,14 @@ ARG CONTAINERBASE_LOG_LEVEL
 
 RUN install-containerbase
 
+# dumb-init is execute-only and still runs as the user
+RUN set -ex; \
+  [ "$(stat -c '%U %G %a' /usr/bin/dumb-init)" = 'root root 111' ]; \
+  dpkg-statoverride --list /usr/bin/dumb-init; \
+  su ubuntu -s /bin/sh -c 'dumb-init -- true'; \
+  if su ubuntu -s /bin/sh -c 'test -r /usr/bin/dumb-init'; then exit 1; fi; \
+  true
+
 # renovate: datasource=github-releases depName=git packageName=containerbase/git-prebuild
 ARG GIT_VERSION=2.56.1
 RUN install-tool git "${GIT_VERSION}"
