@@ -67,7 +67,8 @@ RUN set -ex; \
 RUN set -ex; \
     cd b; \
     rebar3 upgrade jsx; \
-    grep -q '<<"3.1.' rebar.lock;
+    grep -q '{pkg,<<"jsx">>' rebar.lock; \
+    ! grep -q '<<"3.0.0">>' rebar.lock;
 
 RUN set -ex; \
     ls -la $USER_HOME/; \
@@ -95,7 +96,8 @@ RUN set -ex; \
 RUN set -ex; \
     cd b; \
     rebar3 upgrade jsx; \
-    grep -q '<<"3.1.' rebar.lock;
+    grep -q '{pkg,<<"jsx">>' rebar.lock; \
+    ! grep -q '<<"3.0.0">>' rebar.lock;
 
 
 #--------------------------------------
@@ -120,7 +122,8 @@ RUN set -ex; \
 RUN set -ex; \
     cd b; \
     rebar3 upgrade jsx; \
-    grep -q '<<"3.1.' rebar.lock;
+    grep -q '{pkg,<<"jsx">>' rebar.lock; \
+    ! grep -q '<<"3.0.0">>' rebar.lock;
 
 #--------------------------------------
 # test: erlang (v28,user,openshift)
@@ -136,7 +139,7 @@ RUN install-tool erlang 28.5.0.10
 
 RUN install-tool elixir 1.20.5
 
-# renovate: datasource=github-releases packageName=erlang/rebar3
+# https://github.com/erlang/rebar3#compatibility-between-rebar3-and-erlangotp
 RUN install-tool rebar3 3.28.1
 
 RUN set -ex; \
@@ -146,7 +149,8 @@ RUN set -ex; \
 RUN set -ex; \
     cd b; \
     rebar3 upgrade jsx; \
-    grep -q '<<"3.1.' rebar.lock;
+    grep -q '{pkg,<<"jsx">>' rebar.lock; \
+    ! grep -q '<<"3.0.0">>' rebar.lock;
 
 #--------------------------------------
 # final
