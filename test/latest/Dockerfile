@@ -245,7 +245,7 @@ RUN install-tool apko 1.5.17
 RUN install-tool apm 0.40.3
 
 # renovate: datasource=github-releases packageName=jetify-com/devbox
-RUN install-tool devbox 0.23.0
+RUN install-tool devbox 0.23.1
 
 # renovate: datasource=github-releases depName=gh-dash packageName=dlvhdr/gh-dash
 ENV GH_DASH_EXTENSION_VERSION=v4.27.0
