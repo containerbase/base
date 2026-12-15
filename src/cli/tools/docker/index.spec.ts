@@ -165,6 +165,29 @@ describe('cli/tools/docker/index', () => {
       await expect(svc.prepare()).resolves.toBeUndefined();
     });
 
+    test('prepare initializes the cache directory so symlinks are not broken', async () => {
+      const { svc, child } = await toolContext(DockerPrepareService);
+      const pathSvc = await child.getAsync(PathService);
+      const envSvc = await child.getAsync(EnvService);
+      const cacheDocker = join(pathSvc.cachePath, '.docker');
+      const userDocker = join(envSvc.userHome, '.docker');
+      const globalDocker = join(envSvc.rootDir, 'usr/local/lib/docker');
+      await fs.rm(cacheDocker, { recursive: true, force: true });
+      await fs.rm(userDocker, { recursive: true, force: true });
+      await fs.rm(globalDocker, { recursive: true, force: true });
+
+      await expect(svc.prepare()).resolves.toBeUndefined();
+
+      expect((await fs.stat(userDocker)).isDirectory()).toBe(true);
+      expect(await fs.readlink(userDocker)).toBe(cacheDocker);
+      expect(
+        (await fs.stat(join(globalDocker, 'cli-plugins'))).isDirectory(),
+      ).toBe(true);
+      expect(await fs.readlink(join(globalDocker, 'cli-plugins'))).toBe(
+        join(cacheDocker, 'cli-plugins'),
+      );
+    });
+
     test('initialize links the global cli plugins folder', async () => {
       const { svc, child } = await toolContext(DockerPrepareService);
       const pathSvc = await child.getAsync(PathService);
