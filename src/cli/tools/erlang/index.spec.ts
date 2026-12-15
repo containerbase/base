@@ -246,10 +246,13 @@ describe('cli/tools/erlang/index', () => {
 
       await expect(svc.link('25.3.0.0')).resolves.toBeUndefined();
 
-      expect(spy).toHaveBeenCalledExactlyOnceWith('erlang', {
-        name: 'erl',
-        srcDir: join(pathSvc.versionedToolPath('erlang', '25.3.0.0'), 'bin'),
-      });
+      const srcDir = join(
+        pathSvc.versionedToolPath('erlang', '25.3.0.0'),
+        'bin',
+      );
+      expect(spy).toHaveBeenCalledTimes(2);
+      expect(spy).toHaveBeenCalledWith('erlang', { name: 'erl', srcDir });
+      expect(spy).toHaveBeenCalledWith('erlang', { name: 'escript', srcDir });
     });
 
     test('runs the tool test', async () => {
