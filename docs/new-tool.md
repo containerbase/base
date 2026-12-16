@@ -74,7 +74,7 @@ Before starting, check that upstream meets these requirements:
 
 - self-contained Linux binaries or archives for **both** `amd64` and `arm64`
 - a stable, predictable download URL that contains the version
-- **published checksums** - Containerbase verifies every download against the checksum of the [tool-versions](https://github.com/containerbase/tool-versions) data, which reads them from upstream. If a tool doesn't have upstream checksums published, this will block proceeding with adding the tool to Containerbase, so it's worth raising that upstream first.
+- **published checksums** - Containerbase verifies every download against the checksum of the [tool-versions](https://github.com/containerbase/tool-versions) data, which reads them from upstream. Without upstream checksums, tool-versions computes them from its own download (`checksum: { compute: true }`, like `aube` and `rebar3`), which only detects later changes of the file, so it's still worth asking upstream to publish them.
 - a license that allows us to redistribute the binaries inside our images. The Issue template asks for the SPDX identifier of the tool _and_ of any prebuilt binaries, so it's worth checking early rather than discovering a blocker after the code is written.
 
 #### The tool-versions data first
