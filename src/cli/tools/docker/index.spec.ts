@@ -234,5 +234,13 @@ describe('cli/tools/docker/index', () => {
         'cannot link the docker cli plugins folder',
       );
     });
+
+    test('prepare propagates error when the global folder cannot be created', async () => {
+      const { svc } = await toolContext(DockerPrepareService);
+      const err = new Error('EROFS');
+      vi.spyOn(fs, 'mkdir').mockRejectedValue(err);
+
+      await expect(svc.prepare()).rejects.toThrow('EROFS');
+    });
   });
 });

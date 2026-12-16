@@ -20,6 +20,12 @@ export class DockerPrepareService extends BasePrepareService {
     await this._spawn('groupadd', ['-f', '-g', '999', 'docker']);
     await this._spawn('usermod', ['-aG', 'docker', this.envSvc.userName]);
     await this.initialize();
+    const globalDocker = join(this.envSvc.rootDir, 'usr/local/lib/docker');
+    await fs.mkdir(globalDocker, { recursive: true });
+    await this.pathSvc.createSymlink(
+      join(this.pathSvc.cachePath, '.docker', 'cli-plugins'),
+      join(globalDocker, 'cli-plugins'),
+    );
     await this.pathSvc.createSymlink(
       join(this.pathSvc.cachePath, '.docker'),
       join(this.envSvc.userHome, '.docker'),
