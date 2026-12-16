@@ -131,7 +131,7 @@ RUN set -ex; cd a; \
 FROM build AS test-aube
 
 # renovate: datasource=github-releases packageName=aubepkg/aube
-RUN install-tool aube 2.11.3
+RUN install-tool aube 2.12.1
 
 RUN set -ex; cd aube; \
   aube install; \
