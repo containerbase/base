@@ -44,6 +44,7 @@ export const NoPrepareTools = [
   'pixi',
   'poetry',
   'protoc',
+  'rebar3',
   'renovate',
   'scala',
   'skopeo',

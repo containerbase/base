@@ -291,6 +291,20 @@ https://github.com/elixir-lang/elixir/releases/download/v1.13.0/Precompiled.zip
 https://github.com/elixir-lang/elixir/releases/download/v1.20.0/elixir-otp-27.zip
 ```
 
+### `rebar3`
+
+Rebar3 is downloaded from the urls of the [tool versions data](#tool-versions-data-containerbasegithubio), which point to:
+
+- `https://github.com/erlang/rebar3/releases`
+
+The escript is the same file on every architecture.
+
+Samples:
+
+```txt
+https://github.com/erlang/rebar3/releases/download/3.28.1/rebar3
+```
+
 ## `flutter`
 
 Flutter releases are downloaded from:
