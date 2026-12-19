@@ -248,7 +248,7 @@ RUN install-tool apm 0.42.0
 RUN install-tool devbox 0.23.1
 
 # renovate: datasource=github-releases depName=gh-dash packageName=dlvhdr/gh-dash
-ENV GH_DASH_EXTENSION_VERSION=v4.27.0
+ENV GH_DASH_EXTENSION_VERSION=v4.28.0
 # renovate: datasource=github-releases packageName=cli/cli
 RUN install-tool gh v2.108.0
 
