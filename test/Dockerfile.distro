@@ -300,7 +300,7 @@ RUN set -ex; \
   nuget help | grep 'NuGet Version: 6\.';
 
 # renovate: datasource=nuget packageName=NuGet.CommandLine
-RUN install-tool nuget 7.9.0
+RUN install-tool nuget 7.9.1
 
 #--------------------------------------
 # Image: test-node
