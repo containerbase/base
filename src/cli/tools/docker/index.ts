@@ -13,21 +13,22 @@ export class DockerPrepareService extends BasePrepareService {
 
   /**
    * Adds the user to a `docker` group, creating it if it doesn't already
-   * exist, and links the user's `.docker` folder and the global cli plugins
-   * folder to the cache, keeping any existing link.
+   * exist, initializes the cache, and links the user's `.docker` folder and
+   * the global cli plugins folder to the cache, keeping any existing link.
    */
   override async prepare(): Promise<void> {
     await this._spawn('groupadd', ['-f', '-g', '999', 'docker']);
     await this._spawn('usermod', ['-aG', 'docker', this.envSvc.userName]);
+    await this.initialize();
     const globalDocker = join(this.envSvc.rootDir, 'usr/local/lib/docker');
     await fs.mkdir(globalDocker, { recursive: true });
     await this.pathSvc.createSymlink(
-      join(this.pathSvc.cachePath, '.docker'),
-      join(this.envSvc.userHome, '.docker'),
-    );
-    await this.pathSvc.createSymlink(
       join(this.pathSvc.cachePath, '.docker', 'cli-plugins'),
       join(globalDocker, 'cli-plugins'),
+    );
+    await this.pathSvc.createSymlink(
+      join(this.pathSvc.cachePath, '.docker'),
+      join(this.envSvc.userHome, '.docker'),
     );
   }
 
