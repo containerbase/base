@@ -70,17 +70,17 @@ FROM base AS testa
 RUN install-apt nginx
 
 # renovate: datasource=github-releases packageName=containerbase/node-prebuild versioning=node
-RUN install-tool node 26.13.1
+RUN install-tool node 26.15.1
 
 # renovate: datasource=github-releases packageName=containerbase/php-prebuild
-RUN install-tool php 8.5.13
+RUN install-tool php 8.5.14
 RUN set -ex; [ $(stat --format '%u' "/usr/local/bin/php") -eq ${USER_ID} ]
 
 # renovate: datasource=github-releases packageName=PowerShell/PowerShell
-RUN install-tool powershell v7.7.0
+RUN install-tool powershell v7.7.1
 
 # renovate: datasource=github-releases depName=python packageName=containerbase/python-prebuild
-ARG PYTHON_VERSION=3.14.10
+ARG PYTHON_VERSION=3.14.11
 RUN install-tool python
 RUN set -ex; [ $(stat --format '%u' "/usr/local/bin/python") -eq ${USER_ID} ]
 
@@ -169,7 +169,7 @@ SHELL ["/bin/sh", "-c"]
 RUN set -ex; id | grep "uid=${USER_ID}(${USER_NAME}) gid=${PRIMARY_GROUP_ID}(${USER_NAME}) groups=${USER_ID}(${USER_NAME}),0(root)"
 
 # renovate: datasource=docker packageName=hashicorp/terraform versioning=docker
-RUN install-tool terraform 1.17.2
+RUN install-tool terraform 1.17.3
 
 WORKDIR /tmp
 RUN mkdir $HOME/.tf-cache && TF_PLUGIN_CACHE_DIR=$HOME/.tf-cache terraform init
@@ -192,16 +192,16 @@ RUN set -ex; id; id | grep "uid=${USER_ID}(${USER_NAME}) gid=0(root) groups=0(ro
 ARG IGNORED_TOOLS=powershell,node
 
 # renovate: datasource=github-releases packageName=fluxcd/flux2
-RUN install-tool flux v2.10.1
+RUN install-tool flux v2.10.2
 
 # renovate: datasource=github-releases packageName=git-lfs/git-lfs
 RUN install-tool git-lfs v3.8.1
 
 # renovate: datasource=github-releases packageName=PowerShell/PowerShell
-RUN install-tool powershell v7.7.0
+RUN install-tool powershell v7.7.1
 
 # renovate: datasource=github-releases packageName=containerbase/node-prebuild versioning=node
-RUN install-tool node 26.13.1
+RUN install-tool node 26.15.1
 
 # renovate: datasource=github-releases packageName=moby/moby
 RUN install-tool docker v28.5.2
@@ -227,30 +227,30 @@ FROM base AS teste
 RUN install-tool bazelisk v1.31.0
 
 # renovate: datasource=github-releases packageName=bufbuild/buf
-RUN install-tool buf v1.75.0
+RUN install-tool buf v1.76.0
 
 # renovate: datasource=npm
 RUN install-tool bun 1.4.5
 
 # renovate: datasource=github-releases packageName=nubjs/nub
-RUN install-tool nub 0.11.3
+RUN install-tool nub 0.11.5
 
 # renovate: datasource=github-releases packageName=denoland/deno
-RUN install-tool deno 2.9.8
+RUN install-tool deno 2.9.9
 
 # renovate: datasource=github-releases packageName=chainguard-dev/apko
-RUN install-tool apko 1.5.4
+RUN install-tool apko 1.5.22
 
 # renovate: datasource=github-releases packageName=microsoft/apm
-RUN install-tool apm 0.39.2
+RUN install-tool apm 0.42.0
 
 # renovate: datasource=github-releases packageName=jetify-com/devbox
-RUN install-tool devbox 0.23.0
+RUN install-tool devbox 0.23.1
 
 # renovate: datasource=github-releases depName=gh-dash packageName=dlvhdr/gh-dash
-ENV GH_DASH_EXTENSION_VERSION=v4.26.3
+ENV GH_DASH_EXTENSION_VERSION=v4.28.0
 # renovate: datasource=github-releases packageName=cli/cli
-RUN install-tool gh v2.106.0
+RUN install-tool gh v2.108.0
 
 # renovate: datasource=github-releases packageName=gleam-lang/gleam
 RUN install-tool gleam 1.19.2
@@ -266,10 +266,10 @@ RUN test -f /tmp/containerbase/tool.init.d/jq
 RUN echo '{"a":1}' | jq -e '.a == 1'
 
 # renovate: datasource=github-releases packageName=kubernetes/kubernetes
-RUN install-tool kubectl v1.37.3
+RUN install-tool kubectl v1.38.0
 
 # renovate: datasource=github-releases packageName=jdx/mise
-RUN install-tool mise 2026.11.16
+RUN install-tool mise 2026.12.9
 
 # renovate: datasource=github-releases depName=jq packageName=jqlang/jq
 ARG MISE_JQ_VERSION=1.8.2
@@ -288,16 +288,16 @@ RUN install-tool skopeo 1.25.2
 RUN install-tool sops v3.13.3
 
 # renovate: datasource=github-releases packageName=opentofu/opentofu
-RUN install-tool tofu 1.13.10
+RUN install-tool tofu 1.13.12
 
 # renovate: datasource=github-releases packageName=protocolbuffers/protobuf versioning=docker
-RUN install-tool protoc 36.2
+RUN install-tool protoc 37.1
 
 # renovate: datasource=github-releases depName=vendir packageName=vmware-tanzu/carvel-vendir
 ARG VENDIR_VERSION=v0.47.0
 
 # renovate: datasource=github-releases depName=helmfile packageName=helmfile/helmfile
-ARG HELMFILE_VERSION=v1.8.6
+ARG HELMFILE_VERSION=v1.9.0
 
 # renovate: datasource=github-releases depName=kustomize packageName=kubernetes-sigs/kustomize
 ARG KUSTOMIZE_VERSION=5.8.3
@@ -343,7 +343,7 @@ RUN kustomize version | grep "${KUSTOMIZE_VERSION}"
 FROM base AS testf
 
 # renovate: datasource=github-releases depName=protoc packageName=protocolbuffers/protobuf versioning=docker
-ARG PROTOC_VERSION=36.2
+ARG PROTOC_VERSION=37.1
 
 RUN set -ex; \
   ls -lah /opt/containerbase/; \
@@ -412,7 +412,7 @@ USER 12021
 RUN install-tool mono 6.14.1
 
 # renovate: datasource=nuget packageName=NuGet.CommandLine
-RUN install-tool nuget 7.9.0
+RUN install-tool nuget 7.9.1
 
 RUN nuget search nuget.commandline -Take 1
 

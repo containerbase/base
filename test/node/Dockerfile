@@ -45,7 +45,7 @@ WORKDIR /test
 FROM base AS build
 
 # renovate: datasource=github-releases packageName=containerbase/node-prebuild versioning=node
-RUN install-tool node 26.13.1
+RUN install-tool node 26.15.1
 
 # ensure npmrc is writable by user
 RUN set -ex; [ $(stat --format '%u' "/tmp/containerbase/cache/.npmrc") -eq ${USER_ID} ]
@@ -100,7 +100,7 @@ RUN install-tool yarn 3.8.1
 RUN install-tool yarn 4.19.0
 
 # renovate: datasource=npm depName=yarn packageName=@yarnpkg/yarn-x86_64-unknown-linux-musl
-ARG YARN_VERSION=6.0.0-rc.23
+ARG YARN_VERSION=6.0.0-rc.24
 
 RUN install-tool yarn "${YARN_VERSION}"
 
@@ -113,7 +113,7 @@ RUN test "$(yarn --version)" = "${YARN_VERSION}"
 FROM build AS testc
 
 # renovate: datasource=npm
-RUN install-tool pnpm 12.23.0
+RUN install-tool pnpm 12.30.0
 
 RUN set -ex; \
   pnpm --version;
@@ -131,7 +131,7 @@ RUN set -ex; cd a; \
 FROM build AS test-aube
 
 # renovate: datasource=github-releases packageName=aubepkg/aube
-RUN install-tool aube 2.11.1
+RUN install-tool aube 2.11.3
 
 RUN set -ex; cd aube; \
   aube install; \
@@ -156,7 +156,7 @@ USER 12021
 
 # old LTS, no major updates (see .github/renovate.json)
 # renovate: datasource=github-releases packageName=containerbase/node-prebuild versioning=node
-RUN install-tool node 24.22.3
+RUN install-tool node 24.24.0
 
 RUN npm install -g yarn
 RUN set -ex; \
@@ -194,7 +194,7 @@ USER 12021
 
 # old LTS, no major updates (see .github/renovate.json)
 # renovate: datasource=github-releases packageName=containerbase/node-prebuild versioning=node
-RUN install-tool node 22.23.5
+RUN install-tool node 22.24.0
 
 RUN npm install -g yarn
 RUN set -ex; \
@@ -463,7 +463,7 @@ FROM base AS testl
 
 # node 25+ doesn't bundle corepack, old LTS, no major updates (see .github/renovate.json)
 # renovate: datasource=github-releases packageName=containerbase/node-prebuild versioning=node
-RUN install-tool node 24.22.3
+RUN install-tool node 24.24.0
 
 USER 12021
 
@@ -482,7 +482,7 @@ RUN corepack --version | tee | grep '0.9.0'
 USER 12021
 
 # renovate: datasource=npm
-RUN install-tool corepack 0.36.0
+RUN install-tool corepack 0.37.0
 
 RUN corepack --version
 RUN corepack --version | grep '0.9.0' && exit 1 || echo 'success'
@@ -501,7 +501,7 @@ FROM build AS testm
 SHELL [ "/bin/sh", "-c" ]
 
 # renovate: datasource=npm
-RUN install-tool corepack 0.36.0
+RUN install-tool corepack 0.37.0
 
 # renovate: datasource=npm depName=yarn
 ARG YARN_VERSION=1.22.22
@@ -519,14 +519,14 @@ FROM build AS testn
 SHELL [ "/bin/sh", "-c" ]
 
 # renovate: datasource=npm
-RUN install-tool corepack 0.36.0
+RUN install-tool corepack 0.37.0
 
 # test if corepack is overriding yarn
 # renovate: datasource=npm
 RUN install-tool yarn 1.22.22
 
 # renovate: datasource=npm
-RUN install-tool corepack 0.36.0
+RUN install-tool corepack 0.37.0
 
 
 # renovate: datasource=npm depName=yarn
@@ -547,18 +547,18 @@ FROM build AS testo
 SHELL [ "/bin/sh", "-c" ]
 
 # renovate: datasource=npm
-RUN install-tool corepack 0.36.0
+RUN install-tool corepack 0.37.0
 
 # test if corepack is overriding pnpm
 # renovate: datasource=npm
-RUN install-tool pnpm 12.23.0
+RUN install-tool pnpm 12.30.0
 
 # renovate: datasource=npm
-RUN install-tool corepack 0.36.0
+RUN install-tool corepack 0.37.0
 
 # corepack can't run pnpm 11+, which no longer ships `bin/pnpm.cjs`
 # renovate: datasource=npm depName=pnpm-corepack packageName=pnpm
-ARG PNPM_VERSION=10.34.9
+ARG PNPM_VERSION=10.34.10
 
 RUN set -ex; cd a; \
   npm pkg set packageManager=pnpm@${PNPM_VERSION}; \
@@ -585,7 +585,7 @@ RUN install-tool yarn
 RUN install-tool yarn-slim
 
 # renovate: datasource=npm
-RUN install-tool corepack 0.36.0
+RUN install-tool corepack 0.37.0
 
 RUN install-tool pnpm
 RUN install-tool yarn
@@ -888,7 +888,7 @@ FROM build AS test-cleanup
 RUN install-tool pnpm 10.34.7
 
 # renovate: datasource=npm depName=pnpm
-ARG PNPM_VERSION=12.23.0
+ARG PNPM_VERSION=12.30.0
 RUN install-tool pnpm "${PNPM_VERSION}"
 
 RUN set -ex; \
@@ -941,7 +941,7 @@ RUN set -ex; \
   yarn --version | grep "^${YARN_VERSION}$"
 
 # renovate: datasource=npm depName=yarn packageName=@yarnpkg/yarn-x86_64-unknown-linux-musl
-ARG YARN6_VERSION=6.0.0-rc.23
+ARG YARN6_VERSION=6.0.0-rc.24
 RUN install-tool yarn "${YARN6_VERSION}"
 
 # yarn 6 keeps its global cache in `~/.yarn/zpm/cache`
@@ -976,10 +976,10 @@ USER root
 
 # pin the node vp's setup downloads, it uses the latest lts otherwise
 # renovate: datasource=github-releases depName=node packageName=containerbase/node-prebuild versioning=node
-ARG VP_SETUP_NODE_VERSION=24.22.3
+ARG VP_SETUP_NODE_VERSION=24.24.0
 
 # renovate: datasource=github-releases depName=vp packageName=voidzero-dev/vite-plus
-ARG VP_VERSION=1.6.0
+ARG VP_VERSION=1.11.1
 RUN install-tool vp "${VP_VERSION}"
 
 COPY test/node/vp/sync-versions.mjs /test/vp/
@@ -1003,12 +1003,12 @@ USER 12021
 
 # old LTS, no major updates (see .github/renovate.json)
 # renovate: datasource=github-releases depName=node packageName=containerbase/node-prebuild versioning=node
-ARG NODE22_VERSION=22.23.5
+ARG NODE22_VERSION=22.24.0
 RUN install-tool node "${NODE22_VERSION}"
 
 # old LTS, no major updates (see .github/renovate.json)
 # renovate: datasource=github-releases depName=node packageName=containerbase/node-prebuild versioning=node
-ARG NODE24_VERSION=24.22.3
+ARG NODE24_VERSION=24.24.0
 RUN install-tool node "${NODE24_VERSION}"
 
 # renovate: datasource=npm depName=yarn

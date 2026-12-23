@@ -71,15 +71,16 @@ Per version on `main`, `binary-builder`:
 1. creates or updates the release, tag = version
 1. skips existing archives, otherwise runs `builder.sh`
 1. uploads the archive and `<archive>.sha512`
-1. uploads the `version` asset (latest stable), used by the CLI for `latest`
+1. uploads the `version` asset (latest stable), only used by the `latest` lookup of existing tools
 
-## 2. CLI
+## 2. tool-versions
 
-- install service as in [Kind 2](./new-tool.md#kind-2-an-upstream-prebuilt-binary), from `https://github.com/containerbase/<tool>-prebuild/releases/download/<version>/<archive>`, verified with `<archive>.sha512`
+Before the CLI change, as in ["The tool-versions data first"](./new-tool.md#the-tool-versions-data-first): `prebuild('<tool>', '<versioning>')` in [`src/tools.ts`](https://github.com/containerbase/tool-versions/blob/main/src/tools.ts) of [containerbase/tool-versions](https://github.com/containerbase/tool-versions), with a `toolExceptions` entry naming the containerbase pull request.
+The data lists the archives of the releases with their `.sha512` checksums.
+
+## 3. CLI
+
+- install service as in [Kind 2](./new-tool.md#the-install-service): downloads the archive only from the tool-versions data, without an own `.sha512` download or version resolver
 - distro specific: extend `PrebuildInstallService` ([`src/cli/tools/utils/prebuild.ts`](../src/cli/tools/utils/prebuild.ts)), it falls back to the build of its `fallbackDistro` on every supported Ubuntu release without its own build, `jammy` by default; override it when the oldest build is newer, like `noble` for git
-- `latest`: extend `PrebuildVersionResolver`
+- `PrebuildVersionResolver` and the prebuild release download are only kept for existing tools
 - test images: `# renovate: datasource=github-releases packageName=containerbase/<tool>-prebuild`; the org preset delays prebuild updates by 2h for the `aarch64` build
-
-## 3. tool-versions
-
-After the Containerbase release: `prebuild('<tool>', '<versioning>')` in [`src/tools.ts`](https://github.com/containerbase/tool-versions/blob/main/src/tools.ts) of [containerbase/tool-versions](https://github.com/containerbase/tool-versions).

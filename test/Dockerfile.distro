@@ -27,6 +27,14 @@ ARG CONTAINERBASE_LOG_LEVEL
 
 RUN install-containerbase
 
+# dumb-init is execute-only and still runs as the user
+RUN set -ex; \
+  [ "$(stat -c '%U %G %a' /usr/bin/dumb-init)" = 'root root 111' ]; \
+  [ "$(dpkg-statoverride --list /usr/bin/dumb-init)" = 'root root 111 /usr/bin/dumb-init' ]; \
+  su ubuntu -s /bin/sh -c 'dumb-init -- true'; \
+  if su ubuntu -s /bin/sh -c 'test -r /usr/bin/dumb-init'; then exit 1; fi; \
+  true
+
 # renovate: datasource=github-releases depName=git packageName=containerbase/git-prebuild
 ARG GIT_VERSION=2.56.1
 RUN install-tool git "${GIT_VERSION}"
@@ -131,31 +139,31 @@ FROM build AS test
 RUN install-tool bazelisk v1.31.0
 
 # renovate: datasource=github-releases packageName=bufbuild/buf
-RUN install-tool buf v1.75.0
+RUN install-tool buf v1.76.0
 
 # renovate: datasource=npm
 RUN install-tool bun 1.4.5
 
 # renovate: datasource=docker
-RUN install-tool dart 3.14.1
+RUN install-tool dart 3.14.4
 
 # renovate: datasource=github-releases packageName=denoland/deno
-RUN install-tool deno 2.9.8
+RUN install-tool deno 2.9.9
 
 # renovate: datasource=github-releases packageName=jetify-com/devbox
-RUN install-tool devbox 0.23.0
+RUN install-tool devbox 0.23.1
 
 # renovate: datasource=github-releases packageName=containerbase/devenv-prebuild versioning=semver
 RUN install-tool devenv 2.3.1
 
 # renovate: datasource=dotnet packageName=dotnet-sdk
-RUN install-tool dotnet 11.0.100
+RUN install-tool dotnet 11.0.101
 
 # renovate: datasource=github-releases packageName=containerbase/flutter-prebuild
-RUN install-tool flutter 3.50.1
+RUN install-tool flutter 3.50.3
 
 # renovate: datasource=github-releases packageName=fluxcd/flux2
-RUN install-tool flux v2.10.1
+RUN install-tool flux v2.10.2
 
 # renovate: datasource=github-releases depName=git-lfs packageName=git-lfs/git-lfs
 ARG GIT_LFS_VERSION=v3.8.1
@@ -170,34 +178,34 @@ RUN set -ex; \
 RUN install-tool gleam 1.19.2
 
 # renovate: datasource=github-releases packageName=containerbase/golang-prebuild
-RUN install-tool golang 1.27.4
+RUN install-tool golang 1.27.5
 
 # renovate: datasource=github-releases packageName=helm/helm
-RUN install-tool helm v4.3.2
+RUN install-tool helm v4.3.3
 
 # renovate: datasource=github-releases packageName=helmfile/helmfile
-RUN install-tool helmfile v1.8.6
+RUN install-tool helmfile v1.9.0
 
 # renovate: datasource=github-releases packageName=kubernetes/kubernetes
-RUN install-tool kubectl v1.37.3
+RUN install-tool kubectl v1.38.0
 
 # renovate: datasource=github-releases packageName=kubernetes-sigs/kustomize
 RUN install-tool kustomize 5.8.3
 
 # renovate: datasource=github-releases packageName=jdx/mise
-RUN install-tool mise 2026.11.16
+RUN install-tool mise 2026.12.9
 
 # renovate: datasource=github-releases packageName=containerbase/nix-prebuild
-RUN install-tool nix 2.36.0
+RUN install-tool nix 2.36.1
 
 # renovate: datasource=github-releases packageName=prefix-dev/pixi
-RUN install-tool pixi v0.85.0
+RUN install-tool pixi v0.87.0
 
 # renovate: datasource=github-releases packageName=PowerShell/PowerShell
-RUN install-tool powershell v7.7.0
+RUN install-tool powershell v7.7.1
 
 # renovate: datasource=docker versioning=docker
-RUN install-tool rust 1.100.0
+RUN install-tool rust 1.100.1
 
 # renovate: datasource=github-releases packageName=containerbase/skopeo-prebuild
 RUN install-tool skopeo 1.25.2
@@ -207,7 +215,7 @@ RUN install-tool sops v3.13.3
 
 # not yet supported on resolute https://github.com/swiftlang/swift-docker/issues/524
 # renovate: datasource=docker depName=swift
-ARG SWIFT_VERSION=6.4.3
+ARG SWIFT_VERSION=6.4.4
 RUN set -ex; \
   if [ "$(. /etc/os-release && echo "${VERSION_CODENAME}")" = "resolute" ]; then \
     echo "Skipping Swift installation on resolute."; \
@@ -217,10 +225,10 @@ RUN set -ex; \
   true
 
 # renovate: datasource=docker packageName=hashicorp/terraform versioning=docker
-RUN install-tool terraform 1.17.2
+RUN install-tool terraform 1.17.3
 
 # renovate: datasource=github-releases packageName=opentofu/opentofu
-RUN install-tool tofu 1.13.10
+RUN install-tool tofu 1.13.12
 
 # renovate: datasource=github-releases packageName=containerbase/jb-prebuild versioning=semver-extended
 RUN install-tool jb 0.6.0.2
@@ -232,7 +240,7 @@ RUN install-tool vendir v0.47.0
 RUN install-tool wally 0.3.2
 
 # renovate: datasource=github-releases packageName=protocolbuffers/protobuf versioning=docker
-RUN install-tool protoc 36.2
+RUN install-tool protoc 37.1
 
 #--------------------------------------
 # Image: test-docker
@@ -254,7 +262,7 @@ RUN install-tool docker-compose v5.8.1
 FROM build AS test-erlang
 
 # renovate: datasource=github-releases packageName=containerbase/erlang-prebuild versioning=semver-extended
-RUN install-tool erlang 29.1.3.0
+RUN install-tool erlang 29.2.0.0
 # renovate: datasource=github-releases packageName=elixir-lang/elixir
 RUN install-tool elixir 1.20.5
 
@@ -276,9 +284,9 @@ FROM build AS test-java
 # renovate: datasource=java-version packageName=java-jre?os=linux&architecture=x64
 RUN install-tool java 25.0.5+100000002.0.LTS
 # renovate: datasource=gradle-version packageName=gradle versioning=gradle
-RUN install-tool gradle 9.9.3
+RUN install-tool gradle 9.9.4
 # renovate: datasource=github-releases packageName=containerbase/maven-prebuild versioning=maven
-RUN install-tool maven 3.10.2
+RUN install-tool maven 3.10.3
 
 #--------------------------------------
 # test: test-mono
@@ -295,7 +303,7 @@ RUN set -ex; \
   nuget help | grep 'NuGet Version: 6\.';
 
 # renovate: datasource=nuget packageName=NuGet.CommandLine
-RUN install-tool nuget 7.9.0
+RUN install-tool nuget 7.9.1
 
 #--------------------------------------
 # Image: test-node
@@ -303,14 +311,14 @@ RUN install-tool nuget 7.9.0
 FROM build AS test-node
 
 # renovate: datasource=github-releases packageName=containerbase/node-prebuild versioning=node
-RUN install-tool node 26.13.1
+RUN install-tool node 26.15.1
 # renovate: datasource=npm
-RUN install-tool pnpm 12.23.0
+RUN install-tool pnpm 12.30.0
 # renovate: datasource=npm packageName=@yarnpkg/cli-dist
 RUN install-tool yarn 4.19.0
 
 # renovate: datasource=github-releases packageName=voidzero-dev/vite-plus
-RUN install-tool vp 1.6.0
+RUN install-tool vp 1.11.1
 
 #--------------------------------------
 # Image: test-php
@@ -318,9 +326,9 @@ RUN install-tool vp 1.6.0
 FROM build AS test-php
 
 # renovate: datasource=github-releases packageName=containerbase/php-prebuild
-RUN install-tool php 8.5.13
+RUN install-tool php 8.5.14
 # renovate: datasource=github-releases packageName=containerbase/composer-prebuild
-RUN install-tool composer 2.11.3
+RUN install-tool composer 2.11.4
 
 #--------------------------------------
 # Image: test-python
@@ -328,12 +336,12 @@ RUN install-tool composer 2.11.3
 FROM build AS test-python
 
 # renovate: datasource=github-releases packageName=containerbase/python-prebuild
-RUN install-tool python 3.14.10
+RUN install-tool python 3.14.11
 
 # renovate: datasource=pypi
 RUN install-tool checkov 3.4.3
 # renovate: datasource=pypi
-RUN install-tool conan 2.34.0
+RUN install-tool conan 2.35.0
 # renovate: datasource=pypi
 RUN install-tool copier 9.19.1
 # renovate: datasource=pypi
@@ -341,15 +349,15 @@ RUN install-tool hashin 1.0.5
 # renovate: datasource=pypi
 RUN install-tool kas 5.5
 # renovate: datasource=pypi
-RUN install-tool mercurial 7.2.4
+RUN install-tool mercurial 7.2.6
 # renovate: datasource=pypi
-RUN install-tool pipenv 2026.12.2
+RUN install-tool pipenv 2026.14.2
 # renovate: datasource=pypi
 RUN install-tool pdm 2.29.8
 # renovate: datasource=pypi
-RUN install-tool poetry 2.5.2
+RUN install-tool poetry 2.5.3
 # renovate: datasource=pypi
-RUN install-tool uv 0.13.10
+RUN install-tool uv 0.14.0
 
 #--------------------------------------
 # Image: test-ruby
@@ -359,7 +367,7 @@ FROM build AS test-ruby
 # renovate: datasource=github-releases packageName=containerbase/ruby-prebuild versioning=ruby
 RUN install-tool ruby 4.0.10
 # renovate: datasource=rubygems versioning=ruby
-RUN install-tool bundler 4.1.1
+RUN install-tool bundler 4.1.2
 # renovate: datasource=rubygems versioning=ruby
 RUN install-tool cocoapods 1.17.0
 

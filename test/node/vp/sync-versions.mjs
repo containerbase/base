@@ -77,10 +77,12 @@ try {
   const { devDependencies: _, ...manifestRest } = manifest;
   assert.deepEqual(rest, manifestRest);
   assert.equal(devDependencies['vite-plus'], version);
-  assert.equal(
+  // vite-plus-core follows the Vite version since vp 1.8.0, not the vp version.
+  assert.match(
     devDependencies.vite,
-    `npm:@voidzero-dev/vite-plus-core@${version}`,
+    /^npm:@voidzero-dev\/vite-plus-core@\d+\.\d+\.\d+/,
   );
+  assert.notEqual(devDependencies.vite, manifest.devDependencies.vite);
   for (const name of Object.keys(manifest.devDependencies)) {
     assert.ok(name in devDependencies, `${name} was removed`);
   }

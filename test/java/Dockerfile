@@ -113,7 +113,7 @@ FROM base AS test-gradle-b
 RUN install-tool java-jre 25.0.5+100000002.0.LTS
 
 # renovate: datasource=gradle-version versioning=gradle
-RUN install-tool gradle 9.9.3
+RUN install-tool gradle 9.9.4
 
 USER 12021
 
@@ -193,7 +193,7 @@ RUN install-tool java-jre 21.0.13+100000002.0.LTS
 
 # gradle 8, no major updates (see .github/renovate.json)
 # renovate: datasource=gradle-version versioning=gradle
-RUN install-tool gradle 8.14.8
+RUN install-tool gradle 8.14.9
 
 USER 12021
 
@@ -224,7 +224,7 @@ USER 1001
 RUN install-tool maven 3.5.4
 
 # renovate: datasource=github-releases packageName=containerbase/maven-prebuild versioning=maven
-RUN install-tool maven 3.10.2
+RUN install-tool maven 3.10.3
 
 RUN set -ex; \
   mkdir -p /tmp/mvn && cd /tmp/mvn; \
@@ -244,7 +244,7 @@ WORKDIR /
 RUN install-tool scala v2.13.18
 
 # renovate: datasource=github-releases packageName=sbt/sbt
-RUN install-tool sbt v2.1.2
+RUN install-tool sbt v2.1.3
 
 RUN install-tool gradle 8.8-rc-2
 

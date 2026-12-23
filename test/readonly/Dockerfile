@@ -16,11 +16,11 @@ ARG CONTAINERBASE_LOG_LEVEL
 RUN prepare-tool node
 
 # renovate: datasource=github-releases packageName=containerbase/node-prebuild versioning=node
-RUN install-tool node 26.13.1
+RUN install-tool node 26.15.1
 
 # tool without a prepare step
 # renovate: datasource=github-releases packageName=fluxcd/flux2
-RUN install-tool flux v2.10.1
+RUN install-tool flux v2.10.2
 
 # tools the volume tests install again on first use, jq at once
 # renovate: datasource=github-releases packageName=containerbase/git-prebuild
@@ -33,7 +33,7 @@ RUN install-tool jq 1.8.2
 RUN install-tool java-jre 25.0.5+100000002.0.LTS
 
 # renovate: datasource=github-releases packageName=containerbase/python-prebuild
-RUN install-tool python 3.14.10
+RUN install-tool python 3.14.11
 
 # renovate: datasource=pypi
 RUN install-pip hashin 1.0.5

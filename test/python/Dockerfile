@@ -42,7 +42,7 @@ FROM base AS build
 
 # Python
 # renovate: datasource=github-releases packageName=containerbase/python-prebuild
-RUN install-tool python 3.14.10
+RUN install-tool python 3.14.11
 
 #--------------------------------------
 # build-rootless
@@ -54,7 +54,7 @@ RUN prepare-tool python conan
 USER 12021
 
 # renovate: datasource=github-releases packageName=containerbase/python-prebuild
-RUN install-tool python 3.14.10
+RUN install-tool python 3.14.11
 
 #--------------------------------------
 # build: pipenv
@@ -62,9 +62,9 @@ RUN install-tool python 3.14.10
 FROM build AS pipenv
 
 # renovate: datasource=pypi
-RUN install-tool pipenv 2026.12.2
+RUN install-tool pipenv 2026.14.2
 # renovate: datasource=pypi
-RUN install-tool pipenv 2026.12.2
+RUN install-tool pipenv 2026.14.2
 
 USER 12021
 
@@ -75,9 +75,9 @@ FROM build AS poetry
 
 
 # renovate: datasource=pypi
-RUN install-tool poetry 2.5.2
+RUN install-tool poetry 2.5.3
 # renovate: datasource=pypi
-RUN install-tool poetry 2.5.2
+RUN install-tool poetry 2.5.3
 
 USER 12021
 
@@ -108,10 +108,10 @@ FROM build-rootless AS test-poetry-a
 
 # try install again, sould skip
 # renovate: datasource=github-releases packageName=containerbase/python-prebuild
-RUN install-tool python 3.14.10
+RUN install-tool python 3.14.11
 
 # renovate: datasource=pypi
-RUN install-tool poetry 2.5.2
+RUN install-tool poetry 2.5.3
 
 
 SHELL [ "/bin/sh", "-c" ]
@@ -157,7 +157,7 @@ RUN set -ex; cd d-poetry && poetry update --lock --no-interaction pytest
 FROM build AS test-poetry-e
 
 # renovate: datasource=pypi
-RUN install-tool poetry 2.5.2
+RUN install-tool poetry 2.5.3
 
 USER 1001
 
@@ -165,7 +165,7 @@ USER 1001
 RUN install-tool python 3.10.0
 
 # renovate: datasource=pypi
-RUN install-tool poetry 2.5.2
+RUN install-tool poetry 2.5.3
 
 #--------------------------------------
 # test b: non-root
@@ -205,10 +205,10 @@ RUN install-tool python 3.11.6
 
 # make as latest
 # renovate: datasource=github-releases packageName=containerbase/python-prebuild
-RUN install-tool python 3.14.10
+RUN install-tool python 3.14.11
 
 # renovate: datasource=pypi
-RUN install-tool pipenv 2026.12.2
+RUN install-tool pipenv 2026.14.2
 
 RUN set -ex; \
   cd pipenv-b; \
@@ -224,7 +224,7 @@ RUN prepare-tool conan
 USER 12021
 
 # renovate: datasource=pypi
-RUN install-tool conan 2.34.0
+RUN install-tool conan 2.35.0
 
 RUN set -ex; \
     cd b-conan; \

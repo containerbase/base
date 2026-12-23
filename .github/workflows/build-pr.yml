@@ -29,3 +29,4 @@ jobs:
       packages: write
       checks: write
       id-token: write
+      pull-requests: read # labels of the merge group pull requests, see `setup`

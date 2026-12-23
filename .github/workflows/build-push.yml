@@ -65,13 +65,15 @@ jobs:
       contents: read
       checks: write
       id-token: write
+      pull-requests: read # labels of the merge group pull requests, see `setup`
 
   release:
     needs: [build]
     # release only from pushes to `main` and `maint/**`, the merge queue only builds
     if: github.event_name == 'push'
     runs-on: ubuntu-26.04
-    timeout-minutes: 15
+    # the npm publish retries transient provenance errors for up to 7 min
+    timeout-minutes: 25
 
     concurrency:
       group: ${{ github.workflow }}-release-${{ github.ref_name }}
@@ -111,7 +113,7 @@ jobs:
           echo "CACHE_WEEK=$(date +%U)" >> "${GITHUB_ENV}"
 
       - name: ⚙️ Setup
-        uses: containerbase/internal-tools/setup@a6ed429d9fbf1112bb45a901e63d0d303a671db6 # v5.5.4
+        uses: containerbase/internal-tools/setup@95ce777ca829d5f9fd55eb91f6595ba3956416a8 # v5.6.8
         with:
           checkout: false
           apt-proxy: true

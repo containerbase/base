@@ -27,6 +27,7 @@ release-assets.githubusercontent.com 1;
 releases.hashicorp.com 1;
 repo.maven.apache.org 1;
 rubygems.org 1;
+s3.amazonaws.com 1;
 services.gradle.org 1;
 static.rust-lang.org 1;
 storage.googleapis.com 1;

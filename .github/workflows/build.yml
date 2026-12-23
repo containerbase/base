@@ -21,6 +21,7 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: read
+      pull-requests: read # labels of the merge group pull requests
 
     outputs:
       handoff-registry: ${{ steps.init.outputs.handoff-registry }}
@@ -34,7 +35,7 @@ jobs:
 
     steps:
       - name: ⚙️ Setup
-        uses: containerbase/internal-tools/setup@a6ed429d9fbf1112bb45a901e63d0d303a671db6 # v5.5.4
+        uses: containerbase/internal-tools/setup@95ce777ca829d5f9fd55eb91f6595ba3956416a8 # v5.6.8
         with:
           save-cache: true
 
@@ -72,38 +73,17 @@ jobs:
           fi
 
       # pull requests and merge queue groups which only change files that feed
-      # neither the images nor the bats tests skip the build and docker tests:
-      # docs, the dev container (it has its own workflow), editor and repo
-      # settings, and lint and vitest configs (those jobs still run); pushes
-      # always run everything, as they release. The paths are extended regular
-      # expressions in `.github/build-skip-paths`, one per line, so adding one
-      # doesn't change this workflow and needs no full run itself. They are read
-      # from the base commit, so a pull request can't skip its own build
+      # neither the images nor the bats tests, or have the `ci:skip-build`
+      # label, skip the build and docker tests: docs, the dev container (it has
+      # its own workflow), editor and repo settings, and lint and vitest configs
+      # (those jobs still run); pushes always run everything, as they release.
+      # The paths are extended regular expressions in `.github/build-skip-paths`,
+      # one per line, read from the base commit, so a pull request can't skip
+      # its own build. The action also writes `${RUNNER_TEMP}/changed-files`
+      # for the matrix below
       - name: ⚙️ Check for changes that don't need the build
         id: changes
-        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
-        run: |
-          git fetch --no-tags --depth=1 origin "${BASE_SHA}"
-          git diff --no-renames --name-only "${BASE_SHA}" HEAD > "${RUNNER_TEMP}/changed-files"
-          skip_paths="${RUNNER_TEMP}/build-skip-paths"
-          if ! git show "${BASE_SHA}:.github/build-skip-paths" > "${skip_paths}"; then
-            echo "::warning::The base has no .github/build-skip-paths, running the full build"
-            echo "skip-build=false" >> "${GITHUB_OUTPUT}"
-            exit 0
-          fi
-          # 0: some file needs the build, 1: none does, else an invalid pattern
-          status=0
-          grep -vE -f "${skip_paths}" "${RUNNER_TEMP}/changed-files" || status=$?
-          case "${status}" in
-            0) echo "skip-build=false" >> "${GITHUB_OUTPUT}" ;;
-            1) echo "skip-build=true" >> "${GITHUB_OUTPUT}" ;;
-            *)
-              echo "::error::Invalid .github/build-skip-paths in the base"
-              exit 1
-              ;;
-          esac
+        uses: containerbase/internal-tools/changes@95ce777ca829d5f9fd55eb91f6595ba3956416a8 # v5.6.8
 
       # the `lang` matrix has an entry for each `test/<lang>/Dockerfile`
       # (x86_64) and `test/<lang>/Dockerfile.arm64` (aarch64). Pull requests
@@ -178,7 +158,7 @@ jobs:
 
     steps:
       - name: ⚙️ Setup
-        uses: containerbase/internal-tools/setup@a6ed429d9fbf1112bb45a901e63d0d303a671db6 # v5.5.4
+        uses: containerbase/internal-tools/setup@95ce777ca829d5f9fd55eb91f6595ba3956416a8 # v5.6.8
 
       - name: lint
         run: |
@@ -193,7 +173,7 @@ jobs:
 
       - name: shellcheck
         if: ${{ github.event_name != 'merge_group' }}
-        uses: reviewdog/action-shellcheck@950c9d71535c8c49e5c029c33a438ade63b9009c # v1.35.1
+        uses: reviewdog/action-shellcheck@39385a63cdff3dd57980aa2de7b02d88b9c5a2c8 # v1.36.0
         with:
           fail_level: any
           reporter: github-pr-annotations
@@ -207,7 +187,7 @@ jobs:
           check_all_files_with_shebangs: 'true'
 
       - name: Install the workflow linters
-        uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           install_args: jactionlint shellcheck zizmor
 
@@ -232,7 +212,7 @@ jobs:
 
     steps:
       - name: ⚙️ Setup
-        uses: containerbase/internal-tools/setup@a6ed429d9fbf1112bb45a901e63d0d303a671db6 # v5.5.4
+        uses: containerbase/internal-tools/setup@95ce777ca829d5f9fd55eb91f6595ba3956416a8 # v5.6.8
 
       - name: Install ubuntu dependencies
         run: |
@@ -254,7 +234,7 @@ jobs:
 
     steps:
       - name: ⚙️ Setup
-        uses: containerbase/internal-tools/setup@a6ed429d9fbf1112bb45a901e63d0d303a671db6 # v5.5.4
+        uses: containerbase/internal-tools/setup@95ce777ca829d5f9fd55eb91f6595ba3956416a8 # v5.6.8
 
       # the schema tests validate the embedded tool-versions data, so a
       # breaking change of its format fails here
@@ -289,7 +269,7 @@ jobs:
 
     steps:
       - name: ⚙️ Setup
-        uses: containerbase/internal-tools/setup@a6ed429d9fbf1112bb45a901e63d0d303a671db6 # v5.5.4
+        uses: containerbase/internal-tools/setup@95ce777ca829d5f9fd55eb91f6595ba3956416a8 # v5.6.8
 
       - name: build
         run: pnpm build
@@ -329,7 +309,7 @@ jobs:
 
     steps:
       - name: ⚙️ Setup
-        uses: containerbase/internal-tools/setup@a6ed429d9fbf1112bb45a901e63d0d303a671db6 # v5.5.4
+        uses: containerbase/internal-tools/setup@95ce777ca829d5f9fd55eb91f6595ba3956416a8 # v5.6.8
         # fails fast when preparing the apt proxy hangs
         timeout-minutes: 10
         with:
@@ -390,7 +370,7 @@ jobs:
 
     steps:
       - name: ⚙️ Setup
-        uses: containerbase/internal-tools/setup@a6ed429d9fbf1112bb45a901e63d0d303a671db6 # v5.5.4
+        uses: containerbase/internal-tools/setup@95ce777ca829d5f9fd55eb91f6595ba3956416a8 # v5.6.8
         # fails fast when preparing the apt proxy hangs
         timeout-minutes: 10
         with:
@@ -471,7 +451,7 @@ jobs:
 
     steps:
       - name: ⚙️ Setup
-        uses: containerbase/internal-tools/setup@a6ed429d9fbf1112bb45a901e63d0d303a671db6 # v5.5.4
+        uses: containerbase/internal-tools/setup@95ce777ca829d5f9fd55eb91f6595ba3956416a8 # v5.6.8
         # fails fast when preparing the apt proxy hangs
         timeout-minutes: 10
         with:
@@ -519,7 +499,7 @@ jobs:
 
     steps:
       - name: ⚙️ Setup
-        uses: containerbase/internal-tools/setup@a6ed429d9fbf1112bb45a901e63d0d303a671db6 # v5.5.4
+        uses: containerbase/internal-tools/setup@95ce777ca829d5f9fd55eb91f6595ba3956416a8 # v5.6.8
         # fails fast when preparing the apt proxy hangs
         timeout-minutes: 10
         with:

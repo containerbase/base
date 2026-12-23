@@ -38,14 +38,14 @@ ARG CONTAINERBASE_LOG_LEVEL
 FROM base AS test-php
 
 # renovate: datasource=github-releases packageName=containerbase/php-prebuild
-RUN install-tool php 8.5.13
+RUN install-tool php 8.5.14
 #--------------------------------------
 # Image: composer
 #--------------------------------------
 FROM test-php AS test-composer
 
 # renovate: datasource=github-releases packageName=containerbase/composer-prebuild
-RUN install-tool composer 2.11.3
+RUN install-tool composer 2.11.4
 
 #--------------------------------------
 # Image: final

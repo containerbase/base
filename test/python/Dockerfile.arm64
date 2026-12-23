@@ -39,7 +39,7 @@ ARG CONTAINERBASE_LOG_LEVEL
 FROM base AS test-python
 
 # renovate: datasource=github-releases packageName=containerbase/python-prebuild
-RUN install-tool python 3.14.10
+RUN install-tool python 3.14.11
 
 #--------------------------------------
 # Image: checkov
@@ -71,7 +71,7 @@ RUN install-tool kas 5.5
 FROM test-python AS test-pipenv
 
 # renovate: datasource=pypi
-RUN install-tool pipenv 2026.12.2
+RUN install-tool pipenv 2026.14.2
 
 #--------------------------------------
 # Image: poetry
@@ -79,7 +79,7 @@ RUN install-tool pipenv 2026.12.2
 FROM test-python AS test-poetry
 
 # renovate: datasource=pypi
-RUN install-tool poetry 2.5.2
+RUN install-tool poetry 2.5.3
 
 #--------------------------------------
 # Image: conan
@@ -87,7 +87,7 @@ RUN install-tool poetry 2.5.2
 FROM test-python AS test-conan
 
 # renovate: datasource=pypi
-RUN install-tool conan 2.34.0
+RUN install-tool conan 2.35.0
 
 #--------------------------------------
 # Image: copier
@@ -104,7 +104,7 @@ RUN install-tool copier 9.19.1
 FROM test-python AS test-uv
 
 # renovate: datasource=pypi
-RUN install-tool uv 0.13.10
+RUN install-tool uv 0.14.0
 
 #--------------------------------------
 # Image: final
