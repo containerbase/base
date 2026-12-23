@@ -2,6 +2,22 @@ import { join } from 'node:path';
 import { injectFromHierarchy, injectable } from 'inversify';
 import { BaseInstallService } from '../install-tool/base-install.service.ts';
 
+/**
+ * The exports which put the nix store and state folders below the containerbase
+ * cache, shared by the tools which run nix, so they use the same store.
+ * @param cachePath - the containerbase cache folder
+ */
+export function nixExports(cachePath: string): string {
+  const cache = join(cachePath, 'nix');
+  return [
+    `NIX_STORE_DIR=${cache}/store`,
+    `NIX_DATA_DIR=${cache}/data`,
+    `NIX_LOG_DIR=${cache}/log`,
+    `NIX_STATE_DIR=${cache}/state`,
+    `NIX_CONF_DIR=${cache}/conf`,
+  ].join(' ');
+}
+
 @injectable()
 @injectFromHierarchy()
 export class NixInstallService extends BaseInstallService {
@@ -46,17 +62,10 @@ export class NixInstallService extends BaseInstallService {
    */
   override async link(version: string): Promise<void> {
     const src = join(this.pathSvc.versionedToolPath(this.name, version), 'bin');
-    const cache = join(this.pathSvc.cachePath, this.name);
 
     await this.shellwrapper({
       srcDir: src,
-      exports: [
-        `NIX_STORE_DIR=${cache}/store`,
-        `NIX_DATA_DIR=${cache}/data`,
-        `NIX_LOG_DIR=${cache}/log`,
-        `NIX_STATE_DIR=${cache}/state`,
-        `NIX_CONF_DIR=${cache}/conf`,
-      ].join(' '),
+      exports: nixExports(this.pathSvc.cachePath),
     });
   }
 

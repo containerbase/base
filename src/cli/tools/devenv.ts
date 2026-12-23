@@ -1,6 +1,7 @@
 import { join } from 'node:path';
 import { injectFromHierarchy, injectable } from 'inversify';
 import { BaseInstallService } from '../install-tool/base-install.service.ts';
+import { nixExports } from './nix.ts';
 
 @injectable()
 @injectFromHierarchy()
@@ -49,17 +50,10 @@ export class DevenvInstallService extends BaseInstallService {
    */
   override async link(version: string): Promise<void> {
     const src = join(this.pathSvc.versionedToolPath(this.name, version), 'bin');
-    const cache = join(this.pathSvc.cachePath, 'nix');
 
     await this.shellwrapper({
       srcDir: src,
-      exports: [
-        `NIX_STORE_DIR=${cache}/store`,
-        `NIX_DATA_DIR=${cache}/data`,
-        `NIX_LOG_DIR=${cache}/log`,
-        `NIX_STATE_DIR=${cache}/state`,
-        `NIX_CONF_DIR=${cache}/conf`,
-      ].join(' '),
+      exports: nixExports(this.pathSvc.cachePath),
     });
   }
 
