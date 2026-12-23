@@ -2,7 +2,7 @@ import { arch } from 'node:os';
 import { join } from 'node:path';
 import { beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
 import { CompressionService, LinkToolService } from '../services/index.ts';
-import { DevenvInstallService, DevenvVersionResolver } from './devenv.ts';
+import { DevenvInstallService } from './devenv.ts';
 import { scope } from '~test/http-mock.ts';
 import { ensurePaths } from '~test/path.ts';
 import { mockToolFiles, toolContext, toolFile } from '~test/tool.ts';
@@ -15,8 +15,7 @@ vi.mock('node:os', async (importOriginal) => ({
 }));
 
 const baseUrl = 'https://github.com';
-const releases = '/containerbase/devenv-prebuild/releases';
-const prebuild = `${releases}/download`;
+const prebuild = '/containerbase/devenv-prebuild/releases/download';
 const archive = 'devenv archive';
 
 describe('cli/tools/devenv', () => {
@@ -113,20 +112,5 @@ describe('cli/tools/devenv', () => {
     const { svc } = await toolContext(DevenvInstallService);
 
     expect(await svc.hostMinVersion()).toBe('2.3.1');
-  });
-
-  test('resolves latest from the prebuild release', async () => {
-    const { svc } = await toolContext(DevenvVersionResolver);
-    scope(baseUrl)
-      .get(`${releases}/latest/download/version`)
-      .reply(200, '2.4.0');
-
-    await expect(svc.resolve('latest')).resolves.toBe('2.4.0');
-  });
-
-  test('keeps an explicit version', async () => {
-    const { svc } = await toolContext(DevenvVersionResolver);
-
-    await expect(svc.resolve('2.3.1')).resolves.toBe('2.3.1');
   });
 });

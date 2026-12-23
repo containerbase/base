@@ -1,7 +1,6 @@
 import { join } from 'node:path';
 import { injectFromHierarchy, injectable } from 'inversify';
 import { BaseInstallService } from '../install-tool/base-install.service.ts';
-import { PrebuildVersionResolver } from './utils/prebuild.ts';
 
 @injectable()
 @injectFromHierarchy()
@@ -68,10 +67,4 @@ export class DevenvInstallService extends BaseInstallService {
   override async test(_version: string): Promise<void> {
     await this._spawn(this.name, ['version']);
   }
-}
-
-@injectable()
-@injectFromHierarchy()
-export class DevenvVersionResolver extends PrebuildVersionResolver {
-  readonly tool = 'devenv';
 }

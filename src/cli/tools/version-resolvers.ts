@@ -5,7 +5,6 @@ import {
   type ToolVersionResolver,
 } from '../services/tool-version-resolver.ts';
 import type { InstallToolType } from '../utils/index.ts';
-import { DevenvVersionResolver } from './devenv.ts';
 import { NugetVersionResolver } from './dotnet/nuget.ts';
 import { GitVersionResolver } from './git/index.ts';
 import { ResolverMap } from './index.ts';
@@ -39,7 +38,6 @@ export const versionResolvers: readonly VersionResolverClass[] = [
   CocoapodsVersionResolver,
   ConanVersionResolver,
   ComposerVersionResolver,
-  DevenvVersionResolver,
   GitVersionResolver,
   GradleVersionResolver,
   JavaVersionResolver,

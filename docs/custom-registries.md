@@ -195,7 +195,6 @@ Samples:
 ```txt
 https://github.com/containerbase/devenv-prebuild/releases/download/2.4.0/devenv-2.4.0-aarch64.tar.xz
 https://github.com/containerbase/devenv-prebuild/releases/download/2.4.0/devenv-2.4.0-x86_64.tar.xz
-https://github.com/containerbase/devenv-prebuild/releases/latest/download/version
 ```
 
 ## `docker`
