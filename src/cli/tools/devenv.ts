@@ -25,16 +25,20 @@ export class DevenvInstallService extends BaseInstallService {
   }
 
   /**
-   * Downloads the containerbase devenv prebuild and extracts it into the tool
-   * path. The file and its checksum come from the tool-versions data, without
-   * data it is verified against its `.sha512`.
+   * Downloads the containerbase devenv prebuild from the tool-versions data,
+   * verified against its checksum, and extracts it into the tool path.
+   * @throws when the data has no file for the version on this host
    */
   override async install(version: string): Promise<void> {
-    const url = `https://github.com/containerbase/${this.name}-prebuild/releases/download/${version}/${this.name}-${version}-${this.ghArch}.tar.xz`;
-
-    const file = await this.downloadChecksumSidecar(version, url, '.sha512', {
-      checksumType: 'sha512',
-    });
+    const file = await this.downloadNamedToolFile(
+      version,
+      `${this.name}-${version}-${this.ghArch}.tar.xz`,
+    );
+    if (!file) {
+      throw new Error(
+        `There is no tool-versions file for devenv ${version} on this host`,
+      );
+    }
 
     const path = await this.pathSvc.ensureToolPath(this.name);
     await this.compress.extract({ file, cwd: path });

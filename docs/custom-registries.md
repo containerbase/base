@@ -186,17 +186,15 @@ https://github.com/jetify-com/devbox/releases/download/0.12.0/checksums.txt
 
 ## `devenv`
 
-Devenv releases are downloaded from:
+Devenv releases are downloaded from the urls of the [tool versions data](#tool-versions-data-containerbasegithubio), which point to:
 
 - `https://github.com/containerbase/devenv-prebuild/releases`
 
 Samples:
 
 ```txt
-https://github.com/containerbase/devenv-prebuild/releases/download/2.3.1/devenv-2.3.1-x86_64.tar.xz.sha512
-https://github.com/containerbase/devenv-prebuild/releases/download/2.3.1/devenv-2.3.1-x86_64.tar.xz
-https://github.com/containerbase/devenv-prebuild/releases/download/2.3.1/devenv-2.3.1-aarch64.tar.xz.sha512
-https://github.com/containerbase/devenv-prebuild/releases/download/2.3.1/devenv-2.3.1-aarch64.tar.xz
+https://github.com/containerbase/devenv-prebuild/releases/download/2.4.0/devenv-2.4.0-aarch64.tar.xz
+https://github.com/containerbase/devenv-prebuild/releases/download/2.4.0/devenv-2.4.0-x86_64.tar.xz
 https://github.com/containerbase/devenv-prebuild/releases/latest/download/version
 ```
 

@@ -5,7 +5,7 @@ import { CompressionService, LinkToolService } from '../services/index.ts';
 import { DevenvInstallService, DevenvVersionResolver } from './devenv.ts';
 import { scope } from '~test/http-mock.ts';
 import { ensurePaths } from '~test/path.ts';
-import { checksum, mockToolFiles, toolContext, toolFile } from '~test/tool.ts';
+import { mockToolFiles, toolContext, toolFile } from '~test/tool.ts';
 
 const { execaMock } = vi.hoisted(() => ({ execaMock: vi.fn() }));
 vi.mock('execa', () => ({ execa: execaMock }));
@@ -26,65 +26,51 @@ describe('cli/tools/devenv', () => {
 
   beforeEach(() => {
     vi.mocked(arch).mockReturnValue('x64');
-    // no tool-versions data, the prebuild is verified against its checksum file
     mockToolFiles();
     execaMock.mockResolvedValue({ failed: false });
   });
 
   test.each([
-    { hostArch: 'x64', ghArch: 'x86_64', version: '2.3.1' },
-    { hostArch: 'arm64', ghArch: 'aarch64', version: '2.4.0' },
-  ] as const)('install on $ghArch', async ({ hostArch, ghArch, version }) => {
-    vi.mocked(arch).mockReturnValue(hostArch);
-    const { svc, pathSvc } = await toolContext(DevenvInstallService);
-    const filename = `${version}/devenv-${version}-${ghArch}.tar.xz`;
-    scope(baseUrl)
-      .get(`${prebuild}/${filename}.sha512`)
-      .reply(200, `${checksum(archive, 'sha512')}\n`)
-      .get(`${prebuild}/${filename}`)
-      .reply(200, archive);
-    const extract = vi.spyOn(CompressionService.prototype, 'extract');
+    { hostArch: 'x64', toolArch: 'amd64', ghArch: 'x86_64', version: '2.3.1' },
+    {
+      hostArch: 'arm64',
+      toolArch: 'arm64',
+      ghArch: 'aarch64',
+      version: '2.4.0',
+    },
+  ] as const)(
+    'install on $toolArch',
+    async ({ hostArch, toolArch, ghArch, version }) => {
+      vi.mocked(arch).mockReturnValue(hostArch);
+      const filename = `devenv-${version}-${ghArch}.tar.xz`;
+      mockToolFiles([
+        toolFile(
+          `${baseUrl}${prebuild}/${version}/${filename}`,
+          archive,
+          toolArch,
+        ),
+      ]);
+      scope(baseUrl)
+        .get(`${prebuild}/${version}/${filename}`)
+        .reply(200, archive);
+      const extract = vi.spyOn(CompressionService.prototype, 'extract');
+      const { svc, pathSvc } = await toolContext(DevenvInstallService);
 
-    await expect(svc.install(version)).resolves.toBeUndefined();
+      await expect(svc.install(version)).resolves.toBeUndefined();
 
-    expect(extract).toHaveBeenCalledExactlyOnceWith({
-      file: expect.stringContaining(`devenv-${version}-${ghArch}.tar.xz`),
-      cwd: pathSvc.toolPath('devenv'),
-    });
-  });
+      expect(extract).toHaveBeenCalledExactlyOnceWith({
+        file: expect.stringContaining(filename),
+        cwd: pathSvc.toolPath('devenv'),
+      });
+    },
+  );
 
-  test('install: downloads the tool-versions file without the .sha512', async () => {
-    const release = `${baseUrl}${prebuild}/2.4.0`;
-    mockToolFiles([
-      toolFile(`${release}/devenv-2.4.0-aarch64.tar.xz`, 'arm', 'arm64'),
-      toolFile(`${release}/devenv-2.4.0-x86_64.tar.xz`, archive, 'amd64'),
-    ]);
-    // there is no interceptor for the `.sha512`
-    scope(baseUrl)
-      .get(`${prebuild}/2.4.0/devenv-2.4.0-x86_64.tar.xz`)
-      .reply(200, archive);
-    const extract = vi.spyOn(CompressionService.prototype, 'extract');
-    const { svc, pathSvc } = await toolContext(DevenvInstallService);
-
-    await expect(svc.install('2.4.0')).resolves.toBeUndefined();
-
-    expect(extract).toHaveBeenCalledExactlyOnceWith({
-      file: expect.stringContaining('devenv-2.4.0-x86_64.tar.xz'),
-      cwd: pathSvc.toolPath('devenv'),
-    });
-  });
-
-  test('install: rejects a checksum mismatch', async () => {
+  test('install: rejects without a tool-versions file', async () => {
     const { svc } = await toolContext(DevenvInstallService);
-    const filename = '2.3.2/devenv-2.3.2-x86_64.tar.xz';
-    scope(baseUrl)
-      .get(`${prebuild}/${filename}.sha512`)
-      .reply(200, `${checksum('other', 'sha512')}\n`)
-      .get(`${prebuild}/${filename}`)
-      .times(3)
-      .reply(200, archive);
 
-    await expect(svc.install('2.3.2')).rejects.toThrow('download failed');
+    await expect(svc.install('2.4.0')).rejects.toThrow(
+      'There is no tool-versions file for devenv 2.4.0 on this host',
+    );
   });
 
   test('link shares the nix dirs of the nix tool', async () => {
