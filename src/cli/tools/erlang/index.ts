@@ -65,12 +65,15 @@ export class ErlangInstallService extends PrebuildInstallService {
     );
   }
 
-  /** Links the `erl` binary into the global bin folder. */
+  /** Links the `erl` and `escript` binaries into the global bin folder. */
   override async link(version: string): Promise<void> {
-    await this.shellwrapper({
-      name: 'erl',
-      srcDir: join(this.pathSvc.versionedToolPath(this.name, version), 'bin'),
-    });
+    const srcDir = join(
+      this.pathSvc.versionedToolPath(this.name, version),
+      'bin',
+    );
+    await this.shellwrapper({ name: 'erl', srcDir });
+    // escripts like rebar3 start with `#!/usr/bin/env escript`
+    await this.shellwrapper({ name: 'escript', srcDir });
     // exporting ERL_ROOTDIR only works for v24+, so it isn't set here
   }
 
