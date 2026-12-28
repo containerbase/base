@@ -45,7 +45,7 @@ FROM base AS test-devenv
 USER 12021
 
 # renovate: datasource=github-releases packageName=containerbase/devenv-prebuild versioning=semver
-RUN install-tool devenv 2.3.1
+RUN install-tool devenv 2.4.0
 
 RUN --mount=type=secret,id=GITHUB_TOKEN,uid=12021 \
   set -ex; \

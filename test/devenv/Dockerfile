@@ -44,7 +44,7 @@ FROM base AS testa
 USER 12021
 
 # renovate: datasource=github-releases packageName=containerbase/devenv-prebuild versioning=semver
-RUN install-tool devenv 2.3.1
+RUN install-tool devenv 2.4.0
 
 RUN set -ex; \
   devenv version
