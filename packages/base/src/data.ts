@@ -24,6 +24,7 @@ export const tools = {
   dart: { minVersion: '2.0.0' },
   deno: { minVersion: '2.0.1' },
   devbox: { minVersion: '0.0.6' },
+  devenv: { minVersion: '2.3.1' },
   docker: { minVersion: '20.10.0' },
   'docker-compose': { parent: 'docker', minVersion: '2.0.1' },
   dotnet: { minVersion: '6.0.100' },
