@@ -48,6 +48,7 @@ export const NoPrepareTools = [
   'scala',
   'skopeo',
   'sops',
+  'subrosa',
   'terraform',
   'tofu',
   'uv',

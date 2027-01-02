@@ -86,6 +86,11 @@
       "extractVersion": "^jq-(?<version>.*)$"
     },
     {
+      "description": "Handle the tag prefix of Subrosa releases",
+      "matchPackageNames": ["rebasedinc/subrosa"],
+      "extractVersion": "^subrosa-v(?<version>.+)$"
+    },
+    {
       "description": "Wait for cabal binaries, which are uploaded after the GitHub release",
       "matchPackageNames": ["haskell/cabal"],
       "minimumReleaseAge": "2 days"
